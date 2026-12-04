@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beneficios - Deportivo Tlatel Xochitenco</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            padding: 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0, 75, 160, 0.15);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .introduccion {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .introduccion h2 {
+            color: #0752ad;
+            margin-bottom: 8px;
+        }
+
+        .introduccion p {
+            color: #63738b;
+            font-size: 14px;
+        }
+
+        .beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .beneficio {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 75, 160, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .beneficio:hover {
+            transform: translateY(-4px);
+        }
+
+        .icono {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .beneficio h3 {
+            color: #0752ad;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .beneficio p {
+            color: #63738b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .nota {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e8f3ff;
+            border-radius: 12px;
+            color: #0752ad;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #0752ad;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Beneficios del Deportivo Tlatel Xochitenco</h1>
+        <p>Conoce los servicios y apoyos que puedes encontrar al formar parte de nuestro deportivo.</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <h2>¿Qué beneficios puedes obtener?</h2>
+            <p>
+                Conoce algunos de los servicios que pueden acompañar
+                tu participación en las actividades deportivas.
+            </p>
+        </section>
+
+        <section class="beneficios">
+
+            <article class="beneficio">
+                <div class="icono">🩺</div>
+                <h3>Atención médica</h3>
+                <p>
+                    Consulta con la administración si existen servicios
+                    de valoración médica o certificados para personas inscritas.
+                </p>
+            </article>
+
+            <article class="beneficio">
+                <div class="icono">🏅</div>
+                <h3>Actividades deportivas</h3>
+                <p>
+                    Oportunidad de participar en las disciplinas deportivas
+                    disponibles y desarrollar nuevas habilidades.
+                </p>
+            </article>
+
+            <article class="beneficio">
+                <div class="icono">🏟️</div>
+                <h3>Instalaciones deportivas</h3>
+                <p>
+                    Espacios destinados a la práctica de las actividades
+                    deportivas que ofrece el deportivo.
+                </p>
+            </article>
+
+            <article class="beneficio">
+                <div class="icono">👨‍🏫</div>
+                <h3>Orientación deportiva</h3>
+                <p>
+                    Acompañamiento y orientación durante las actividades,
+                    de acuerdo con los programas disponibles.
+                </p>
+            </article>
+
+            <article class="beneficio">
+                <div class="icono">🤝</div>
+                <h3>Convivencia</h3>
+                <p>
+                    Espacios para convivir, colaborar y participar
+                    en actividades con otras personas.
+                </p>
+            </article>
+
+            <article class="beneficio">
+                <div class="icono">🎉</div>
+                <h3>Eventos deportivos</h3>
+                <p>
+                    Posibilidad de participar en torneos, encuentros
+                    y actividades especiales cuando sean organizados.
+                </p>
+            </article>
+
+        </section>
+
+        <div class="nota">
+            Los servicios, horarios y disponibilidad pueden variar.
+            Consulta directamente con la administración del Deportivo Tlatel Xochitenco.
+        </div>
+
+        <a class="volver" href="{{ url_for('menudedeportivo3') }}">
+            ← Volver al menú del Deportivo Tlatel Xochitenco
+        </a>
+
+    </main>
+
+</body>
+</html>

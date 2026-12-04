@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares Deportivos | NearSport</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #F4F7FC;
+            color: #243B5A;
+        }
+
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #244F91, #4389D6);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 155px;
+            height: 155px;
+            object-fit: contain;
+        }
+
+        .boton-idioma,
+        .boton-opiniones {
+            position: absolute;
+            top: 20px;
+            background: white;
+            color: #244F91;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            z-index: 20;
+        }
+
+        .boton-idioma {
+            left: 25px;
+        }
+
+        .boton-opiniones {
+            right: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+        .boton-idioma:hover,
+        .boton-opiniones:hover {
+            background: #DCEAFF;
+            transform: translateY(-2px);
+        }
+
+        .bienvenida {
+            background: linear-gradient(135deg, #244F91, #4389D6);
+            text-align: center;
+            padding: 5px 15px 35px;
+            color: white;
+        }
+
+        .bienvenida h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .bienvenida p {
+            font-size: 16px;
+            margin: 0;
+            color: #EAF3FF;
+        }
+
+        .menu-contenedor {
+            background: white;
+            padding: 18px 15px;
+            box-shadow: 0 4px 15px rgba(36,79,145,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            max-width: 850px;
+            margin: auto;
+            gap: 12px;
+        }
+
+        .menu button {
+            flex: 1;
+            background: #EDF3FC;
+            color: #42618A;
+            border: none;
+            padding: 14px 12px;
+            border-radius: 13px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu button:hover {
+            background: #DCEAFF;
+            color: #244F91;
+        }
+
+        .menu button.activo {
+            background: #315FAD;
+            color: white;
+            box-shadow: 0 4px 12px rgba(49,95,173,0.22);
+        }
+
+        .seccion {
+            display: none;
+            padding: 35px 20px;
+            animation: aparecer 0.35s ease;
+        }
+
+        .seccion.activa {
+            display: block;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .seccion h2 {
+            text-align: center;
+            color: #244F91;
+            font-size: 27px;
+            font-weight: 800;
+            margin: 5px 0 8px;
+        }
+
+        .intro-seccion {
+            text-align: center;
+            color: #8291A8;
+            font-size: 14px;
+            margin: 0 0 30px;
+        }
+
+        .lugar {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            background: white;
+            max-width: 1050px;
+            margin: 22px auto;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(37,75,130,0.07);
+            transition: 0.3s;
+        }
+
+        .lugar:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(37,75,130,0.12);
+        }
+
+        .lugar img {
+            width: 35%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .descripcion {
+            flex: 1;
+            padding: 5px 5px 42px;
+        }
+
+        .descripcion h3 {
+            color: #315FAD;
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .descripcion p {
+            color: #68788E;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .vermas {
+            position: absolute;
+            right: 20px;
+            bottom: 17px;
+            background: #80B88A;
+            color: white;
+            text-decoration: none;
+            padding: 10px 19px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .vermas:hover {
+            background: #609A6B;
+            transform: translateY(-2px);
+        }
+
+        .salir {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            padding: 12px 28px;
+            background: #244F91;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .salir:hover {
+            background: #183B70;
+        }
+
+        footer {
+            background: #244F91;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .logo {
+                width: 135px;
+                height: 135px;
+            }
+
+            .boton-idioma {
+                top: 10px;
+                left: 10px;
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .boton-opiniones {
+                top: 10px;
+                right: 10px;
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+
+            .bienvenida h1 {
+                font-size: 24px;
+            }
+
+            .bienvenida p {
+                font-size: 13px;
+            }
+
+            .menu-contenedor {
+                padding: 12px 8px;
+            }
+
+            .menu {
+                gap: 6px;
+            }
+
+            .menu button {
+                padding: 12px 5px;
+                font-size: 11px;
+                border-radius: 10px;
+            }
+
+            .seccion {
+                padding: 25px 12px;
+            }
+
+            .seccion h2 {
+                font-size: 23px;
+            }
+
+            .intro-seccion {
+                font-size: 12px;
+            }
+
+            .lugar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px;
+                text-align: center;
+            }
+
+            .lugar img {
+                width: 100%;
+                height: 190px;
+            }
+
+            .descripcion {
+                padding: 8px 5px 43px;
+            }
+
+            .descripcion h3 {
+                font-size: 19px;
+            }
+
+            .descripcion p {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .vermas {
+                right: 15px;
+                bottom: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <button class="boton-idioma" id="botonIdioma"
+                onclick="cambiarIdioma()">
+            🌐 English
+        </button>
+
+        <a href="{{ url_for('opiniones') }}" class="boton-opiniones"
+           data-i18n="opiniones">
+            💬 Opiniones
+        </a>
+
+        <img src="{{ url_for('static', filename='imagenes/logo.jpg') }}"
+             alt="Logotipo de NearSport" class="logo">
+
+    </header>
+
+    <div class="bienvenida">
+
+        <h1 id="bienvenidaTitulo">
+            <span id="saludo">¡Bienvenido,</span>
+            {{ session.get('usuario', 'Usuario') }}!
+        </h1>
+
+        <p id="bienvenidaDeportivo">
+            <span data-i18n="etiqueta-deportivo">Deportivo:</span>
+            {{ session.get('deportivo', '') }}
+        </p>
+
+    </div>
+
+    <div class="menu-contenedor">
+
+        <nav class="menu">
+
+            <button class="activo"
+                    onclick="mostrarCategoria('deportivos', this)"
+                    data-i18n="menu-deportivos">
+                🏟️ Deportivos
+            </button>
+
+            <button onclick="mostrarCategoria('parques', this)"
+                    data-i18n="menu-parques">
+                🌳 Parques
+            </button>
+
+            <button onclick="mostrarCategoria('zonas', this)"
+                    data-i18n="menu-canchas">
+                ⚽ Canchas
+            </button>
+
+        </nav>
+
+    </div>
+    <!-- DEPORTIVOS -->
+
+    <section class="seccion activa" id="deportivos">
+
+        <h2 data-i18n="titulo-deportivos">🏟️ Centros deportivos</h2>
+
+        <p class="intro-seccion" data-i18n="intro-deportivos">
+            Conoce los espacios dedicados al deporte y la actividad física.
+        </p>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/deportivo1.jpg') }}"
+                 alt="Deportivo Tepalcates">
+
+            <div class="descripcion">
+                <h3 data-i18n="tep-title">Tepalcates</h3>
+                <p data-i18n="tep-desc">
+                    El Deportivo Tepalcates es un espacio dedicado a la actividad física,
+                    el deporte y la convivencia familiar. Su objetivo es fomentar hábitos
+                    saludables, promover el trabajo en equipo y brindar a niños,
+                    adolescentes y adultos un lugar donde puedan desarrollar sus
+                    habilidades deportivas. Cuenta con instalaciones para diferentes
+                    actividades físicas y recreativas, fomentando un estilo de vida
+                    activo y saludable dentro de la comunidad.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('menudedeportivo1') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/deportivo2.jpg') }}"
+                 alt="Deportivo Herreros">
+
+            <div class="descripcion">
+                <h3 data-i18n="herreros-title">Herreros</h3>
+                <p data-i18n="herreros-desc">
+                    El Deportivo Los Herreros, ubicado en Chimalhuacán, es un lugar
+                    dedicado a la recreación y a la actividad física de los habitantes
+                    de la localidad. Ofrece un espacio para practicar diferentes deportes,
+                    fomentar la convivencia social y desarrollar habilidades físicas.
+                    Su objetivo es promover hábitos saludables y valores como el respeto,
+                    la disciplina y el trabajo en equipo entre niños, adolescentes y adultos.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('menudedeportivo2') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/deportivo3.jpg') }}"
+                 alt="Deportivo Tlatel Xochitenco">
+
+            <div class="descripcion">
+                <h3 data-i18n="xochitenco-title">Tlatel Xochitenco</h3>
+                <p data-i18n="xochitenco-desc">
+                    El Deportivo Xochitenco es un espacio recreativo ubicado en
+                    Chimalhuacán, diseñado para fomentar la actividad física y la
+                    convivencia social entre los integrantes de la comunidad.
+                    Los visitantes pueden participar en actividades deportivas,
+                    especialmente fútbol, promoviendo valores como el respeto,
+                    la disciplina y el trabajo en equipo.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('menudedeportivo3') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/deportivo4.jpg') }}"
+                 alt="Deportivo El Pípila">
+
+            <div class="descripcion">
+                <h3 data-i18n="pipila-title">El Pípila</h3>
+                <p data-i18n="pipila-desc">
+                    El Deportivo El Pípila, ubicado en la zona de Villa Xochitenco
+                    de Chimalhuacán, es un espacio comunitario dedicado al deporte
+                    y la recreación. Su propósito es brindar a los habitantes un lugar
+                    para ejercitarse, practicar deportes y fortalecer la convivencia
+                    social, fomentando hábitos saludables y la participación de
+                    adolescentes y adultos.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('menudedeportivo4') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/deportivo5.jpg') }}"
+                 alt="Deportivo Las Flores">
+
+            <div class="descripcion">
+                <h3 data-i18n="flores-title">Las Flores</h3>
+                <p data-i18n="flores-desc">
+                    El Deportivo Las Flores, ubicado en el barrio Saraperos de
+                    Chimalhuacán, es un lugar dedicado al deporte, la recreación
+                    y la convivencia comunitaria. Cuenta con instalaciones para
+                    diferentes deportes, como fútbol, básquetbol, balonmano y atletismo,
+                    así como áreas para realizar ejercicio físico. Su objetivo es promover
+                    hábitos saludables, fomentar el trabajo en equipo y brindar a niños,
+                    adolescentes y adultos un lugar para desarrollar sus habilidades deportivas.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('menudedeportivo5') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PARQUES -->
+
+    <section class="seccion" id="parques">
+
+        <h2 data-i18n="titulo-parques">🌳 Parques</h2>
+
+        <p class="intro-seccion" data-i18n="intro-parques">
+            Descubre espacios recreativos para disfrutar al aire libre.
+        </p>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/parque1.jpg') }}"
+                 alt="Parque Infantil Gregorio Melero">
+
+            <div class="descripcion">
+                <h3 data-i18n="gregorio-title">Parque Infantil Gregorio Melero</h3>
+                <p data-i18n="parque-desc1">
+                    Un área verde que ofrece un lugar para descansar,
+                    convivir y disfrutar de actividades al aire libre.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('parque1') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/parque2.jpg') }}"
+                 alt="Área recreativa Artesanos">
+
+            <div class="descripcion">
+                <h3 data-i18n="artesanos-title">Área recreativa Artesanos</h3>
+                <p data-i18n="parque-desc2">
+                    Un espacio recreativo con áreas verdes donde las familias
+                    pueden pasar tiempo juntas y disfrutar de actividades
+                    al aire libre.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('parque2') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/parque3.jpg') }}"
+                 alt="Parque Transportistas">
+
+            <div class="descripcion">
+                <h3 data-i18n="transportistas-title">Parque Transportistas</h3>
+                <p data-i18n="parque-desc3">
+                    Un lugar público diseñado para el descanso,
+                    la recreación y la convivencia social.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('parque3') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CANCHAS INDIVIDUALES -->
+
+    <section class="seccion" id="zonas">
+
+        <h2 data-i18n="titulo-canchas">⚽ Canchas individuales</h2>
+
+        <p class="intro-seccion" data-i18n="intro-canchas">
+            Encuentra espacios para practicar diferentes deportes.
+        </p>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/zona1.jpg') }}"
+                 alt="Cancha Talladores">
+
+            <div class="descripcion">
+                <h3 data-i18n="talladores-title">Cancha Talladores</h3>
+                <p data-i18n="cancha-desc1">
+                    Un espacio destinado para jugar fútbol
+                    y participar en actividades relacionadas con este deporte.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('cancha1') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/zona2.jpg') }}"
+                 alt="Cancha Embarcadero">
+
+            <div class="descripcion">
+                <h3 data-i18n="embarcadero-title">Cancha Embarcadero</h3>
+                <p data-i18n="cancha-desc2">
+                    Un área deportiva donde las personas pueden jugar
+                    básquetbol y desarrollar sus habilidades físicas.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('cancha2') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+        <div class="lugar">
+
+            <img src="{{ url_for('static', filename='imagenes/zona3.jpg') }}"
+                 alt="Cancha Las Flores">
+
+            <div class="descripcion">
+                <h3 data-i18n="cancha-flores-title">Cancha Las Flores</h3>
+                <p data-i18n="cancha-desc3">
+                    Un espacio diseñado para jugar voleibol
+                    y participar en actividades deportivas en equipo.
+                </p>
+            </div>
+
+            <a class="vermas" href="{{ url_for('cancha3') }}"
+               data-i18n="ver-mas">Ver más →</a>
+
+        </div>
+
+    </section>
+
+    <!-- CERRAR SESIÓN -->
+
+    <a class="salir" href="{{ url_for('cerrar_sesion') }}"
+       data-i18n="cerrar-sesion">
+        Cerrar sesión
+    </a>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer data-i18n="footer">
+        Lugares Deportivos | Promoviendo una vida activa ⚽
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let idiomaActual = "es";
+
+        const traducciones = {
+
+            // ENCABEZADO Y MENÚ
+
+            "opiniones": {
+                es: "💬 Opiniones",
+                en: "💬 Feedback"
+            },
+
+            "saludo": {
+                es: "¡Bienvenido,",
+                en: "Welcome,"
+            },
+
+            "etiqueta-deportivo": {
+                es: "Deportivo:",
+                en: "Sports center:"
+            },
+
+            "menu-deportivos": {
+                es: "🏟️ Deportivos",
+                en: "🏟️ Sports Centers"
+            },
+
+            "menu-parques": {
+                es: "🌳 Parques",
+                en: "🌳 Parks"
+            },
+
+            "menu-canchas": {
+                es: "⚽ Canchas",
+                en: "⚽ Courts"
+            },
+
+            // TÍTULOS E INTRODUCCIONES
+
+            "titulo-deportivos": {
+                es: "🏟️ Centros deportivos",
+                en: "🏟️ Sports Centers"
+            },
+
+            "intro-deportivos": {
+                es: "Conoce los espacios dedicados al deporte y la actividad física.",
+                en: "Discover places dedicated to sports and physical activity."
+            },
+
+            "titulo-parques": {
+                es: "🌳 Parques",
+                en: "🌳 Parks"
+            },
+
+            "intro-parques": {
+                es: "Descubre espacios recreativos para disfrutar al aire libre.",
+                en: "Discover recreational spaces to enjoy outdoors."
+            },
+
+            "titulo-canchas": {
+                es: "⚽ Canchas individuales",
+                en: "⚽ Individual Courts"
+            },
+
+            "intro-canchas": {
+                es: "Encuentra espacios para practicar diferentes deportes.",
+                en: "Find places to practice different sports."
+            },
+
+            // DEPORTIVO TEPALCATES
+
+            "tep-title": {
+                es: "Tepalcates",
+                en: "Tepalcates"
+            },
+
+            "tep-desc": {
+                es: "El Deportivo Tepalcates es un espacio dedicado a la actividad física, el deporte y la convivencia familiar. Su objetivo es fomentar hábitos saludables, promover el trabajo en equipo y brindar a niños, adolescentes y adultos un lugar donde puedan desarrollar sus habilidades deportivas. Cuenta con instalaciones para diferentes actividades físicas y recreativas, fomentando un estilo de vida activo y saludable dentro de la comunidad.",
+                en: "Tepalcates Sports Center is a place dedicated to physical activity, sports and family recreation. Its goal is to encourage healthy habits, promote teamwork and provide children, teenagers and adults with a place to develop their athletic skills. It has facilities for different physical and recreational activities, encouraging an active and healthy lifestyle within the community."
+            },
+
+            // DEPORTIVO HERREROS
+
+            "herreros-title": {
+                es: "Herreros",
+                en: "Herreros"
+            },
+
+            "herreros-desc": {
+                es: "El Deportivo Los Herreros, ubicado en Chimalhuacán, es un lugar dedicado a la recreación y a la actividad física de los habitantes de la localidad. Ofrece un espacio para practicar diferentes deportes, fomentar la convivencia social y desarrollar habilidades físicas. Su objetivo es promover hábitos saludables y valores como el respeto, la disciplina y el trabajo en equipo entre niños, adolescentes y adultos.",
+                en: "Los Herreros Sports Center, located in Chimalhuacán, is a place dedicated to recreation and physical activity. It offers a space to practice different sports, encourage social interaction and develop physical skills. Its goal is to promote healthy habits and values such as respect, discipline and teamwork among children, teenagers and adults."
+            },
+
+            // DEPORTIVO TLATEL XOCHITENCO
+
+            "xochitenco-title": {
+                es: "Tlatel Xochitenco",
+                en: "Tlatel Xochitenco"
+            },
+
+            "xochitenco-desc": {
+                es: "El Deportivo Xochitenco es un espacio recreativo ubicado en Chimalhuacán, diseñado para fomentar la actividad física y la convivencia social entre los integrantes de la comunidad. Los visitantes pueden participar en actividades deportivas, especialmente fútbol, promoviendo valores como el respeto, la disciplina y el trabajo en equipo.",
+                en: "Xochitenco Sports Center is a recreational space located in Chimalhuacán, designed to encourage physical activity and social interaction among community members. Visitors can participate in sports activities, especially soccer, while promoting values such as respect, discipline and teamwork."
+            },
+
+            // DEPORTIVO EL PÍPILA
+
+            "pipila-title": {
+                es: "El Pípila",
+                en: "El Pípila"
+            },
+
+            "pipila-desc": {
+                es: "El Deportivo El Pípila, ubicado en la zona de Villa Xochitenco de Chimalhuacán, es un espacio comunitario dedicado al deporte y la recreación. Su propósito es brindar a los habitantes un lugar para ejercitarse, practicar deportes y fortalecer la convivencia social, fomentando hábitos saludables y la participación de adolescentes y adultos.",
+                en: "El Pípila Sports Center, located in the Villa Xochitenco area of Chimalhuacán, is a community space dedicated to sports and recreation. Its purpose is to provide residents with a place to exercise, practice sports and strengthen social interaction while encouraging healthy habits and participation among teenagers and adults."
+            },
+
+            // DEPORTIVO LAS FLORES
+
+            "flores-title": {
+                es: "Las Flores",
+                en: "Las Flores"
+            },
+
+            "flores-desc": {
+                es: "El Deportivo Las Flores, ubicado en el barrio Saraperos de Chimalhuacán, es un lugar dedicado al deporte, la recreación y la convivencia comunitaria. Cuenta con instalaciones para diferentes deportes, como fútbol, básquetbol, balonmano y atletismo, así como áreas para realizar ejercicio físico. Su objetivo es promover hábitos saludables, fomentar el trabajo en equipo y brindar a niños, adolescentes y adultos un lugar para desarrollar sus habilidades deportivas.",
+                en: "Las Flores Sports Center, located in the Saraperos neighborhood of Chimalhuacán, is a place dedicated to sports, recreation and community activities. It has facilities for different sports, such as soccer, basketball, handball and athletics, as well as areas for physical exercise. Its goal is to promote healthy habits, encourage teamwork and provide children, teenagers and adults with a place to develop their athletic skills."
+            },
+
+            // PARQUES
+
+            "gregorio-title": {
+                es: "Parque Infantil Gregorio Melero",
+                en: "Gregorio Melero Children's Park"
+            },
+
+            "artesanos-title": {
+                es: "Área recreativa Artesanos",
+                en: "Artesanos Recreational Area"
+            },
+
+            "torre-title": {
+                es: "Tercera Torre de Chimalhuacán",
+                en: "Third Tower of Chimalhuacán"
+            },
+
+            "transportistas-title": {
+                es: "Parque Transportistas",
+                en: "Transportistas Park"
+            },
+
+            "parque-desc1": {
+                es: "Un área verde que ofrece un lugar para descansar, convivir y disfrutar de actividades al aire libre.",
+                en: "A green area that offers a place to relax, socialize and enjoy outdoor activities."
+            },
+
+            "parque-desc2": {
+                es: "Un espacio recreativo con áreas verdes donde las familias pueden pasar tiempo juntas y disfrutar de actividades al aire libre.",
+                en: "A recreational space with green areas where families can spend time together and enjoy outdoor activities."
+            },
+
+            "parque-desc3": {
+                es: "Un lugar público diseñado para el descanso, la recreación y la convivencia social.",
+                en: "A public place designed for relaxation, recreation and social interaction."
+            },
+
+            // CANCHAS
+
+            "talladores-title": {
+                es: "Cancha Talladores",
+                en: "Talladores Court"
+            },
+
+            "embarcadero-title": {
+                es: "Cancha Embarcadero",
+                en: "Embarcadero Court"
+            },
+
+            "cancha-flores-title": {
+                es: "Cancha Las Flores",
+                en: "Las Flores Court"
+            },
+
+            "cancha-desc1": {
+                es: "Un espacio destinado para jugar fútbol y participar en actividades relacionadas con este deporte.",
+                en: "A space for playing soccer and participating in activities related to this sport."
+            },
+
+            "cancha-desc2": {
+                es: "Un área deportiva donde las personas pueden jugar básquetbol y desarrollar sus habilidades físicas.",
+                en: "A sports area where people can play basketball and develop their physical skills."
+            },
+
+            "cancha-desc3": {
+                es: "Un espacio diseñado para jugar voleibol y participar en actividades deportivas en equipo.",
+                en: "A space designed for playing volleyball and participating in team sports."
+            },
+
+            // BOTONES Y PIE DE PÁGINA
+
+            "ver-mas": {
+                es: "Ver más →",
+                en: "See more →"
+            },
+
+            "cerrar-sesion": {
+                es: "Cerrar sesión",
+                en: "Log out"
+            },
+
+            "footer": {
+                es: "Lugares Deportivos | Promoviendo una vida activa ⚽",
+                en: "Sports Places | Promoting an active lifestyle ⚽"
+            }
+
+        };
+
+
+        // FUNCIÓN PARA CAMBIAR EL IDIOMA
+
+        function cambiarIdioma() {
+
+            idiomaActual = idiomaActual === "es" ? "en" : "es";
+
+            // Traducir todos los elementos que tengan data-i18n
+            document.querySelectorAll("[data-i18n]").forEach(elemento => {
+
+                const clave = elemento.dataset.i18n;
+
+                if (traducciones[clave]) {
+                    elemento.textContent = traducciones[clave][idiomaActual];
+                }
+
+            });
+
+            // Cambiar el texto del botón de idioma
+            document.getElementById("botonIdioma").textContent =
+                idiomaActual === "es" ? "🌐 English" : "🌐 Español";
+
+            // Cambiar el saludo
+            document.getElementById("saludo").textContent =
+                idiomaActual === "es" ? "¡Bienvenido," : "Welcome,";
+
+            // Cambiar el idioma del documento
+            document.documentElement.lang = idiomaActual;
+        }
+
+
+        // FUNCIÓN PARA CAMBIAR ENTRE PESTAÑAS
+
+        function mostrarCategoria(categoria, boton) {
+
+            document.querySelectorAll(".seccion").forEach(seccion => {
+                seccion.classList.remove("activa");
+            });
+
+            const seccionSeleccionada =
+                document.getElementById(categoria);
+
+            if (seccionSeleccionada) {
+                seccionSeleccionada.classList.add("activa");
+            }
+
+            document.querySelectorAll(".menu button").forEach(btn => {
+                btn.classList.remove("activo");
+            });
+
+            boton.classList.add("activo");
+        }
+
+    </script>
+
+</body>
+</html>

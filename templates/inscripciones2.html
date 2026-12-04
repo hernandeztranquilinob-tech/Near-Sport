@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripciones - Deportivo Herreros</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0, 75, 160, 0.15);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 75, 160, 0.08);
+        }
+
+        h2 {
+            color: #0752ad;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #63738b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 17px 0 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5e4f5;
+            border-radius: 10px;
+            outline: none;
+            color: #203354;
+            background: #f8fbff;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #1685e8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0752ad;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mensaje {
+            background: #e8f3ff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #0752ad;
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Deportivo Herreros</h1>
+        <p>¡Inscríbete y forma parte de nuestras actividades deportivas!</p>
+    </header>
+
+    <main class="contenedor">
+
+        <h2>Formulario de inscripción</h2>
+
+        <p class="descripcion">
+            Completa los siguientes datos para solicitar tu inscripción.
+        </p>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% if mensajes %}
+                {% for mensaje in mensajes %}
+                    <div class="mensaje">{{ mensaje }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('inscribirse') }}" method="POST">
+
+            <input type="hidden" name="deportivo" value="Herreros">
+
+            <label for="nombre">Nombre completo:</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                required
+            >
+
+            <label for="actividad">Deporte que deseas practicar:</label>
+            <select id="actividad" name="actividad" required>
+                <option value="">Selecciona un deporte</option>
+                <option value="Fútbol">Fútbol</option>
+                <option value="Box">Box</option>
+                <option value="Gimnasia">Gimnasia</option>
+                <option value="Karate">Karate</option>
+                <option value="Atletismo">Atletismo</option>
+                <option value="Fútbol americano">Fútbol americano</option>
+                <option value="Natación">Natación</option>
+                <option value="Taekwondo">Taekwondo</option>
+                <option value="Básquetbol">Básquetbol</option>
+            </select>
+
+            <label for="horario">Horario disponible:</label>
+            <select id="horario" name="horario" required>
+                <option value="">Selecciona un horario</option>
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+            </select>
+
+            <button type="submit">Enviar inscripción</button>
+
+        </form>
+        <a class="volver" href="{{ url_for('estado_inscripcion') }}">
+            Consultar estado de mi inscripción
+        </a>
+
+
+        <a class="volver" href="{{ url_for('menudedeportivo2') }}">
+            ← Volver al menú del deportivo
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deportes - Deportivo Tepalcates</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f2f7ff;
+    color: #203354;
+}
+
+header {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    box-shadow: 0 4px 15px rgba(0, 70, 150, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 30px 15px 15px;
+}
+
+.bienvenida h2 {
+    color: #0752ad;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.bienvenida p {
+    color: #526782;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(0, 80, 170, 0.10);
+}
+
+h2 {
+    color: #0752ad;
+    text-align: center;
+    margin-top: 5px;
+}
+
+h3 {
+    color: #0752ad;
+}
+
+.deporte {
+    margin: 18px auto;
+    text-align: center;
+}
+
+.deporte img {
+    width: 100%;
+    max-width: 430px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 70, 150, 0.15);
+}
+
+#nombre {
+    text-align: center;
+    font-size: 25px;
+    color: #0752ad;
+}
+
+#contador {
+    color: #64748b;
+    text-align: center;
+    font-weight: 600;
+}
+
+.botones-deporte {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: linear-gradient(135deg, #0874d8, #2998f2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #064b9c;
+    transform: translateY(-2px);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th, td {
+    border: 1px solid #d6e5f7;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+th {
+    background: #0874d8;
+    color: white;
+}
+
+td {
+    color: #40536d;
+}
+
+.info-texto {
+    color: #526782;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.bloque-info {
+    background: #f4f8ff;
+    border-left: 5px solid #1685e8;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 12px;
+}
+
+.bloque-info h3 {
+    margin-top: 0;
+}
+
+.video-contenedor {
+    background: #f0f6ff;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.video-contenedor p {
+    color: #526782;
+    line-height: 1.7;
+}
+
+.video-icono {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.extra {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 22px;
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    box-shadow: 0 6px 20px rgba(0, 80, 170, 0.10);
+    text-align: center;
+}
+
+.extra p {
+    color: #526782;
+    line-height: 1.8;
+}
+
+.botones-finales {
+    text-align: center;
+    padding: 10px 15px 30px;
+}
+
+.btn-inscripciones {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    padding: 14px 25px;
+}
+
+.btn-volver {
+    background: #e1efff;
+    color: #0752ad;
+    padding: 14px 25px;
+}
+
+footer {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media(max-width: 850px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .bienvenida h2 {
+        font-size: 21px;
+    }
+
+    .deporte img {
+        height: 190px;
+    }
+
+    th, td {
+        padding: 9px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deportivo Tepalcates</h1>
+</header>
+
+<div class="bienvenida">
+    <h2>¡Conoce nuestros deportes!</h2>
+    <p>
+        En el Deportivo Tepalcates contamos con diferentes actividades
+        deportivas que permiten desarrollar habilidades físicas y
+        personales. Explora cada disciplina, conoce sus características,
+        beneficios, horarios y la importancia de mantenerte activo.
+    </p>
+</div>
+
+<div class="contenedor">
+
+    <!-- LISTA DE DEPORTES Y HORARIOS -->
+    <section>
+        <h2>🏅 Lista de deportes</h2>
+
+        <div class="deporte" id="icono"></div>
+
+        <h2 id="nombre">Fútbol</h2>
+
+        <div class="botones-deporte">
+            <button onclick="cambiar(-1)">❮ Anterior</button>
+            <button onclick="cambiar(1)">Siguiente ❯</button>
+        </div>
+
+        <p id="contador"></p>
+
+        <h2>🕒 Horarios de actividades</h2>
+
+        <p class="info-texto">
+            Consulta los días y horarios disponibles para cada disciplina.
+            Te recomendamos revisar la información antes de asistir.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaHorarios"></tbody>
+        </table>
+
+        <p id="sinHorario" class="info-texto"></p>
+    </section>
+
+    <!-- INFORMACIÓN COMPLETA -->
+    <section>
+        <h2>📘 Información del deporte</h2>
+
+        <div class="bloque-info">
+            <h3>¿En qué consiste?</h3>
+            <p id="informacion" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>💪 Beneficios</h3>
+            <p id="beneficios" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>⭐ Importancia</h3>
+            <p id="importancia" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>🤝 Valores que fomenta</h3>
+            <p id="valores" class="info-texto"></p>
+        </div>
+    </section>
+
+    <!-- PREVENCIÓN Y HÁBITOS SALUDABLES -->
+    <section>
+        <h2>🌱 Deporte y prevención</h2>
+
+        <p id="prevencion" class="info-texto"></p>
+
+        <div class="bloque-info">
+            <h3>Hábitos saludables</h3>
+            <p class="info-texto">
+                Para disfrutar de cualquier actividad deportiva es importante
+                mantener una alimentación equilibrada, descansar lo suficiente,
+                hidratarse durante el ejercicio y respetar los límites del
+                propio cuerpo.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Convivencia y respeto</h3>
+            <p class="info-texto">
+                El deporte también es una oportunidad para conocer personas,
+                compartir experiencias y aprender a convivir. Respetar las
+                reglas, escuchar a los compañeros y aceptar las diferencias
+                ayuda a construir un ambiente deportivo positivo.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Actividad física para todos</h3>
+            <p class="info-texto">
+                Cada persona puede encontrar una disciplina que se adapte a
+                sus gustos e intereses. Lo importante es participar de forma
+                segura, constante y disfrutar el aprendizaje.
+            </p>
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section>
+        <h2>🎬 Videos del deporte</h2>
+
+        <div class="video-contenedor">
+            <div class="video-icono">▶️</div>
+
+            <h3 id="tituloVideo">Videos de Fútbol</h3>
+
+            <p id="descripcionVideo">
+                Encuentra videos relacionados con el deporte seleccionado.
+            </p>
+
+            <button onclick="abrirVideo()">Ver videos</button>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Aprende y conoce más</h3>
+            <p class="info-texto">
+                Los videos deportivos permiten conocer las reglas,
+                técnicas básicas, ejercicios y demostraciones de cada
+                disciplina. Son un complemento para aprender y comprender
+                mejor cada actividad.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- INFORMACIÓN GENERAL -->
+<div class="extra" id="extra">
+    <h2>🏆 El deporte transforma vidas</h2>
+
+    <p>
+        Practicar deporte es una forma positiva de aprovechar el tiempo libre,
+        desarrollar habilidades y cuidar la salud. Además de mejorar la
+        condición física, las actividades deportivas ayudan a fortalecer
+        la confianza, la responsabilidad, la perseverancia y el respeto.
+    </p>
+
+    <p>
+        En el Deportivo Tepalcates puedes conocer distintas disciplinas,
+        descubrir nuevos intereses y participar en actividades que fomentan
+        la convivencia y el bienestar de la comunidad.
+    </p>
+</div>
+
+<!-- BOTONES DE NAVEGACIÓN -->
+<div class="botones-finales">
+
+    <button class="btn-inscripciones"
+        onclick="inscripciones()">
+        📝 Ir a Inscripciones
+    </button>
+
+    <button class="btn-volver"
+        onclick="regresar()">
+        Volver al menú principal
+    </button>
+
+</div>
+
+<footer>
+    DEPORTIVO TEPALCATES | Promoviendo el deporte y la convivencia
+</footer>
+
+<script>
+
+const deportes = [
+
+{
+nombre: "Fútbol",
+imagen: "static/imagenes/futbol.jpg",
+
+informacion: "El fútbol es un deporte de equipo en el que participan dos equipos de once jugadores. Su objetivo principal es introducir el balón en la portería contraria para conseguir goles. Se practica en una cancha rectangular y requiere habilidades como el pase, el control del balón, el regate y el tiro. Es una de las disciplinas más populares del mundo y puede practicarse de manera recreativa o competitiva.",
+
+beneficios: "Favorece la resistencia cardiovascular, la coordinación, la agilidad y el equilibrio. También ayuda a desarrollar la concentración, la capacidad de reacción y la comunicación. Al ser una actividad grupal, permite aprender a colaborar, compartir responsabilidades y alcanzar objetivos en conjunto.",
+
+importancia: "El fútbol es importante porque promueve la actividad física y la convivencia. Enseña a respetar las reglas, trabajar en equipo y reconocer tanto los logros como los errores. Además, ofrece una oportunidad para desarrollar habilidades sociales y mantener una rutina activa.",
+
+valores: "Trabajo en equipo, respeto, compañerismo, responsabilidad, disciplina y solidaridad. También enseña a aceptar los resultados y apoyar a los compañeros.",
+
+prevencion: "La práctica del fútbol ayuda a aprovechar el tiempo libre en una actividad saludable y recreativa. Favorece la convivencia, reduce el estrés y permite desarrollar relaciones positivas. También fomenta la responsabilidad, la disciplina y la toma de decisiones saludables, ayudando a prevenir conductas perjudiciales.",
+
+busqueda: "futbol deporte reglas ejercicios",
+
+horarios: [
+["Lunes", "9:00 AM"],
+["Miércoles", "10:00 AM"],
+["Viernes", "11:00 AM"]
+]
+},
+
+{
+nombre: "Box",
+imagen: "static/imagenes/box.jpg",
+
+informacion: "El boxeo es una disciplina deportiva en la que dos participantes utilizan técnicas de puños dentro de un espacio llamado ring. Se practica siguiendo reglas específicas, con equipo de protección y bajo la supervisión de entrenadores. Incluye movimientos de desplazamiento, coordinación, defensa y ejercicios de condición física. Su práctica debe realizarse de manera responsable y segura.",
+
+beneficios: "Contribuye a desarrollar la coordinación, la agilidad, la resistencia y la concentración. Los entrenamientos también permiten mejorar la capacidad de reacción, la disciplina y el control de los movimientos. Es una actividad que requiere constancia y atención a las indicaciones del entrenador.",
+
+importancia: "El boxeo puede ayudar a fortalecer la confianza y el autocontrol. Enseña que la disciplina deportiva implica respetar las reglas, cuidar a los demás y mantener una actitud responsable. También promueve la perseverancia y el compromiso con el aprendizaje.",
+
+valores: "Respeto, disciplina, autocontrol, responsabilidad, perseverancia y humildad. Enseña a reconocer los límites propios y respetar a los demás.",
+
+prevencion: "La práctica responsable del boxeo ofrece una alternativa positiva para utilizar el tiempo libre. Ayuda a canalizar el estrés mediante el ejercicio, fomenta la disciplina y promueve hábitos saludables. Es importante entrenar con supervisión, utilizar protección adecuada y evitar cualquier práctica fuera de las reglas deportivas.",
+
+busqueda: "boxeo deportivo entrenamiento tecnica",
+
+horarios: [
+["Martes", "9:00 AM"],
+["Jueves", "10:00 AM"],
+["Sábado", "11:00 AM"]
+]
+},
+
+{
+nombre: "Gimnasia",
+imagen: "static/imagenes/gimnasia.jpg",
+
+informacion: "La gimnasia es una actividad deportiva que combina movimientos corporales, equilibrio, coordinación y flexibilidad. Incluye diferentes ejercicios que permiten desarrollar el control del cuerpo y la precisión de los movimientos. Puede practicarse de manera individual o grupal y cuenta con distintas modalidades, como la gimnasia artística y la gimnasia rítmica.",
+
+beneficios: "Ayuda a desarrollar la coordinación, el equilibrio, la flexibilidad y la fuerza muscular. También mejora la postura, la concentración y el control corporal. Su práctica permite aprender movimientos nuevos de manera gradual, respetando las capacidades de cada participante.",
+
+importancia: "Es importante porque contribuye al desarrollo de habilidades motrices y promueve la confianza personal. Además, enseña que el aprendizaje requiere paciencia, práctica constante y responsabilidad para realizar los ejercicios de manera segura.",
+
+valores: "Constancia, disciplina, paciencia, responsabilidad, confianza y perseverancia. También fomenta el respeto por el proceso de aprendizaje de cada persona.",
+
+prevencion: "La gimnasia promueve rutinas saludables y permite ocupar el tiempo libre en una actividad positiva. Favorece la confianza, la concentración y la convivencia. También enseña la importancia de cuidar el cuerpo, realizar calentamientos y practicar bajo la orientación adecuada.",
+
+busqueda: "gimnasia deportiva ejercicios",
+
+horarios: [
+["Lunes", "8:00 AM"],
+["Miércoles", "9:00 AM"],
+["Viernes", "10:00 AM"]
+]
+},
+
+{
+nombre: "Karate",
+imagen: "static/imagenes/karate.jpg",
+
+informacion: "El karate es un arte marcial de origen japonés que utiliza técnicas de defensa, desplazamientos y movimientos controlados. Su entrenamiento incluye posiciones, golpes, bloqueos y secuencias de movimientos conocidas como katas. Además de la preparación física, esta disciplina destaca por la formación del carácter y el respeto hacia los demás.",
+
+beneficios: "Desarrolla la coordinación, el equilibrio, la concentración y la agilidad. También contribuye al control corporal y al fortalecimiento de la disciplina personal. Su práctica permite mejorar la atención y aprender movimientos que requieren precisión y constancia.",
+
+importancia: "El karate es importante porque enseña a utilizar las habilidades aprendidas con responsabilidad. Promueve el respeto, la paciencia y el autocontrol. Además, ayuda a fortalecer la confianza y a comprender que la verdadera práctica de un arte marcial requiere disciplina y respeto.",
+
+valores: "Respeto, humildad, disciplina, autocontrol, paciencia y responsabilidad. Fomenta el respeto hacia los instructores, compañeros y reglas.",
+
+prevencion: "El karate promueve el autocontrol, la toma de decisiones responsables y la convivencia respetuosa. Ayuda a manejar las emociones y a utilizar el tiempo libre de forma positiva. También fomenta la disciplina y los hábitos que favorecen el bienestar personal.",
+
+busqueda: "karate deporte katas entrenamiento",
+
+horarios: [
+["Martes", "8:00 AM"],
+["Jueves", "9:00 AM"],
+["Sábado", "10:00 AM"]
+]
+},
+
+{
+nombre: "Atletismo",
+imagen: "static/imagenes/atletismo.jpg",
+
+informacion: "El atletismo es una disciplina deportiva que reúne diferentes pruebas, como carreras, saltos y lanzamientos. Se practica en pistas, campos y espacios adecuados. Cada modalidad requiere habilidades específicas, como velocidad, resistencia, coordinación y precisión. Es una actividad que permite desarrollar capacidades físicas mediante ejercicios variados.",
+
+beneficios: "Contribuye a mejorar la resistencia cardiovascular, la coordinación, la agilidad y la capacidad de movimiento. También favorece la concentración, la constancia y el establecimiento de metas personales. Puede adaptarse a diferentes edades y niveles de experiencia.",
+
+importancia: "El atletismo es importante porque permite desarrollar habilidades físicas fundamentales y fomenta la superación personal. Enseña a reconocer los avances propios, mantener la perseverancia y comprender que cada persona tiene su propio ritmo de aprendizaje.",
+
+valores: "Esfuerzo, perseverancia, disciplina, honestidad, compromiso y respeto. También fomenta la superación personal y el respeto por los demás participantes.",
+
+prevencion: "El atletismo ayuda a mantener una rutina activa y a aprovechar el tiempo libre en actividades saludables. Puede favorecer el bienestar emocional, reducir el estrés y fortalecer la constancia. Es importante realizar calentamientos, hidratarse y respetar los periodos de descanso.",
+
+busqueda: "atletismo carreras saltos lanzamientos",
+
+horarios: [
+["Lunes", "7:00 AM"],
+["Miércoles", "8:00 AM"],
+["Viernes", "9:00 AM"]
+]
+},
+
+{
+nombre: "Fútbol americano",
+imagen: "static/imagenes/futbol-americano.jpg",
+
+informacion: "El fútbol americano es un deporte de equipo en el que dos grupos buscan avanzar un balón ovalado hacia la zona de anotación contraria. Se desarrolla mediante jugadas organizadas y estrategias que requieren coordinación entre los integrantes. Cada participante tiene una función específica y el juego se realiza siguiendo reglas establecidas.",
+
+beneficios: "Favorece la coordinación, la agilidad, la concentración y la condición física. También desarrolla habilidades de comunicación, planeación y colaboración. Al trabajar mediante estrategias grupales, los participantes aprenden a organizarse y cumplir diferentes responsabilidades.",
+
+importancia: "Es importante porque fomenta el trabajo colectivo y la capacidad de tomar decisiones. Enseña a respetar las reglas, confiar en los compañeros y comprender que cada integrante contribuye al resultado del equipo. Debe practicarse con equipo de protección y supervisión adecuada.",
+
+valores: "Compañerismo, respeto, responsabilidad, disciplina, cooperación y compromiso. Promueve la comunicación y el apoyo entre integrantes.",
+
+prevencion: "Esta disciplina ofrece una alternativa recreativa para mantener una vida activa y desarrollar relaciones positivas. Promueve la responsabilidad y la convivencia. Su práctica debe realizarse con equipo protector, supervisión y respeto a las normas de seguridad.",
+
+busqueda: "futbol americano deporte reglas entrenamiento",
+
+horarios: [
+["Martes", "10:00 AM"],
+["Jueves", "11:00 AM"],
+["Sábado", "9:00 AM"]
+]
+},
+
+{
+nombre: "Natación",
+imagen: "static/imagenes/natacion.jpg",
+
+informacion: "La natación es una disciplina deportiva que consiste en desplazarse dentro del agua utilizando diferentes movimientos y estilos. Entre los estilos más conocidos se encuentran libre, espalda, pecho y mariposa. Se practica en albercas o espacios acuáticos adecuados y requiere aprender técnicas de respiración, flotación y desplazamiento.",
+
+beneficios: "Favorece la resistencia, la coordinación y la movilidad corporal. Es una actividad que involucra diferentes grupos musculares y permite desarrollar habilidades acuáticas. También puede ayudar a relajarse y mejorar la concentración mediante el control de la respiración.",
+
+importancia: "La natación es importante porque permite desarrollar habilidades que favorecen la seguridad en el agua. También promueve la actividad física, la disciplina y la confianza. Su aprendizaje debe realizarse con supervisión y siguiendo las indicaciones de seguridad.",
+valores: "Responsabilidad, constancia, paciencia, disciplina, confianza y respeto. También enseña la importancia de seguir las reglas de seguridad acuática.",
+prevencion: "La natación fomenta hábitos saludables y ofrece una actividad recreativa que puede ayudar a reducir el estrés. Además, aprender habilidades acuáticas contribuye a la seguridad personal. Siempre debe practicarse en instalaciones adecuadas y con supervisión, especialmente cuando se está aprendiendo.",
+busqueda: "natacion estilos tecnica deportiva",
+horarios: [
+["Lunes", "10:00 AM"],
+["Miércoles", "11:00 AM"],
+["Viernes", "12:00 PM"]
+]
+},
+{
+nombre: "Taekwondo",
+imagen: "static/imagenes/taekwondo.jpg",
+informacion: "El taekwondo es un arte marcial de origen coreano que se caracteriza por sus técnicas de piernas, patadas y movimientos coordinados. Su entrenamiento incluye ejercicios de equilibrio, desplazamiento, defensa y secuencias técnicas. Además de la preparación física, promueve principios de respeto y formación personal.",
+beneficios: "Ayuda a desarrollar la flexibilidad, coordinación, equilibrio y concentración. También permite mejorar la precisión de los movimientos y fortalecer la disciplina. Sus ejercicios contribuyen al control corporal y a la capacidad de mantener la atención.",
+importancia: "Es importante porque fomenta la responsabilidad, el respeto y el autocontrol. Enseña a utilizar los conocimientos deportivos de manera adecuada y a valorar el esfuerzo que requiere aprender una nueva habilidad. También promueve la confianza personal.",
+valores: "Cortesía, integridad, perseverancia, autocontrol, respeto y disciplina. Estos valores forman parte importante de la enseñanza de esta disciplina.",
+prevencion: "El taekwondo promueve la disciplina, el respeto y el control de las emociones. Ayuda a establecer metas personales y a desarrollar hábitos positivos. También ofrece una alternativa saludable para utilizar el tiempo libre y fortalecer la convivencia.",
+busqueda: "taekwondo deporte tecnica entrenamiento",
+horarios: [
+["Martes", "7:00 AM"],
+["Jueves", "8:00 AM"],
+["Sábado", "9:00 AM"]
+]
+},
+{
+nombre: "Básquetbol",
+imagen: "static/imagenes/basquetbol.jpg",
+informacion: "El básquetbol es un deporte de equipo en el que dos grupos de cinco jugadores intentan introducir un balón en la canasta contraria para conseguir puntos. Se juega en una cancha rectangular y requiere habilidades como el bote, los pases, los lanzamientos y los desplazamientos. Es una disciplina dinámica que combina estrategia y coordinación.",
+beneficios: "Contribuye al desarrollo de la coordinación, agilidad, equilibrio y resistencia. También favorece la concentración, la rapidez de reacción y la comunicación. Al ser un deporte colectivo, permite aprender a colaborar y organizar estrategias con los compañeros.",
+importancia: "El básquetbol es importante porque promueve la cooperación, el respeto y la convivencia. Enseña a trabajar en equipo, seguir instrucciones y tomar decisiones durante el juego. También permite desarrollar habilidades sociales mediante la participación grupal.",
+valores: "Compañerismo, respeto, cooperación, responsabilidad, disciplina y solidaridad. Fomenta la comunicación y el apoyo entre los integrantes del equipo.",
+prevencion: "Practicar básquetbol ayuda a aprovechar el tiempo libre en una actividad saludable. Promueve amistades positivas, favorece el bienestar emocional y enseña la importancia de la cooperación. También fomenta la constancia y los hábitos que favorecen la salud.",
+busqueda: "basquetbol deporte fundamentos ejercicios",
+horarios: [
+["Lunes", "11:00 AM"],
+["Miércoles", "12:00 PM"],
+["Viernes", "1:00 PM"]
+]
+},
+{
+nombre: "Frontón",
+imagen: "static/imagenes/fronton.jpg",
+informacion: "El frontón es una disciplina deportiva en la que los participantes golpean una pelota contra una pared llamada frontis. Se puede practicar de manera individual o en parejas, dependiendo de la modalidad. Requiere coordinación entre la vista y las manos, precisión, rapidez y capacidad para anticipar la trayectoria de la pelota.",
+beneficios: "Desarrolla los reflejos, la coordinación, la agilidad y la concentración. También favorece la precisión de los movimientos y la capacidad de reacción. Su práctica permite mejorar la atención y mantener una actividad física recreativa.",
+importancia: "Es importante porque promueve la actividad física y permite desarrollar habilidades de coordinación y estrategia. También fomenta la convivencia, el respeto a las reglas y la perseverancia durante el aprendizaje.",
+valores: "Respeto, honestidad, disciplina, concentración, perseverancia y responsabilidad. Fomenta el juego limpio y la convivencia entre participantes.",
+prevencion: "El frontón permite utilizar el tiempo libre en una actividad recreativa y saludable. Favorece la concentración, el trabajo personal y la convivencia. También promueve la constancia y el respeto por los demás participantes.",
+busqueda: "fronton deporte pelota ejercicios",
+horarios: []
+}
+];
+let actual = 0;
+// MOSTRAR INFORMACIÓN Y HORARIOS
+function mostrarDeporte() {
+    let d = deportes[actual];
+    document.getElementById("nombre").textContent = d.nombre;
+    document.getElementById("icono").innerHTML =
+        `<img src="${d.imagen}" alt="Imagen de ${d.nombre}">`;
+    document.getElementById("informacion").textContent = d.informacion;
+    document.getElementById("beneficios").textContent = d.beneficios;
+    document.getElementById("importancia").textContent = d.importancia;
+    document.getElementById("valores").textContent = d.valores;
+    document.getElementById("prevencion").textContent = d.prevencion;
+    document.getElementById("contador").textContent =
+        (actual + 1) + " de " + deportes.length;
+    document.getElementById("tituloVideo").textContent =
+        "Videos de " + d.nombre;
+    document.getElementById("descripcionVideo").textContent =
+        "Encuentra videos, ejercicios, reglas y demostraciones relacionadas con " +
+        d.nombre + " para conocer más sobre esta disciplina.";
+    let tabla = document.getElementById("tablaHorarios");
+    let mensaje = document.getElementById("sinHorario");
+    tabla.innerHTML = "";
+    if (d.horarios.length === 0) {
+        mensaje.textContent =
+            "Por el momento no se cuenta con un horario registrado para este deporte. Consulta con la administración del deportivo para obtener información actualizada.";
+    } else {
+        mensaje.textContent = "";
+        d.horarios.forEach(horario => {
+            tabla.innerHTML += `
+                <tr>
+                    <td>${horario[0]}</td>
+                    <td>${horario[1]}</td>
+                </tr>
+            `;
+        });
+    }
+}
+// CAMBIAR DE DEPORTE
+function cambiar(direccion) {
+    actual += direccion;
+    if (actual < 0) {
+        actual = deportes.length - 1;
+    }
+    if (actual >= deportes.length) {
+        actual = 0;
+    }
+    mostrarDeporte();
+}
+// ABRIR VIDEOS
+function abrirVideo() {
+    let deporte = deportes[actual];
+    let enlace = "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(deporte.busqueda);
+    window.open(enlace, "_blank");
+}
+// IR A LA INTERFAZ DE INSCRIPCIONES
+function inscripciones() {
+    window.location.href = "/inscripciones1";
+}
+// REGRESAR AL MENÚ PRINCIPAL
+function regresar() {
+    window.location.href = "/menudedeportivo1";
+}
+// INICIAR PÁGINA
+mostrarDeporte();
+</script>
+</body>
+</html>

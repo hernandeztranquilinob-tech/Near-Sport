@@ -1,0 +1,169 @@
+Avisosh.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avisos - Deportivo Herreros</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 75, 160, 0.15);
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .introduccion {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .introduccion h2 {
+            color: #0752ad;
+            margin-bottom: 8px;
+        }
+
+        .aviso {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px rgba(0, 75, 160, 0.09);
+            border-left: 5px solid #1685e8;
+        }
+
+        .aviso h3 {
+            color: #0752ad;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .aviso p {
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .fecha {
+            display: block;
+            margin-top: 15px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .sin-avisos {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #718096;
+            box-shadow: 0 4px 14px rgba(0, 75, 160, 0.07);
+        }
+
+        .volver {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #0752ad;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #1685e8;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📢 Avisos del Deportivo Herreros</h1>
+        <p>Mantente informado sobre nuestras actividades y novedades</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <h2>Comunicados oficiales</h2>
+            <p>Aquí encontrarás los avisos publicados por la administración del deportivo.</p>
+        </section>
+
+        {% if avisos %}
+
+            {% for aviso in avisos %}
+                <article class="aviso">
+                    <h3>{{ aviso.titulo }}</h3>
+                    <p>{{ aviso.mensaje }}</p>
+
+                    <span class="fecha">
+                        Publicado: {{ aviso.fecha }}
+                    </span>
+                </article>
+            {% endfor %}
+
+        {% else %}
+
+            <div class="sin-avisos">
+                <h3>📭 No hay avisos disponibles</h3>
+                <p>Cuando el administrador publique un aviso, aparecerá aquí.</p>
+            </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('menudedeportivo2') }}" class="volver">
+            ← Volver al menú
+        </a>
+
+    </main>
+
+    <footer>
+        NearSport © 2026 | Deportivo Herreros
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deportivo Xochitenco</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f2f7ff;
+    color: #203354;
+}
+
+header {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    box-shadow: 0 4px 15px rgba(0,70,150,.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 30px 15px 15px;
+}
+
+.bienvenida h2 {
+    color: #0752ad;
+    font-size: 25px;
+}
+
+.bienvenida p {
+    color: #526782;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 25px;
+    padding: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(0,80,170,.10);
+}
+
+h2 {
+    color: #0752ad;
+    text-align: center;
+}
+
+h3 {
+    color: #0752ad;
+}
+
+.deporte {
+    margin: 18px auto;
+    text-align: center;
+}
+
+.deporte img {
+    width: 100%;
+    max-width: 430px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,70,150,.15);
+}
+
+#nombre {
+    text-align: center;
+    font-size: 25px;
+    color: #0752ad;
+}
+
+#contador {
+    color: #64748b;
+    text-align: center;
+    font-weight: 600;
+}
+
+.botones-deporte {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: linear-gradient(135deg,#0874d8,#2998f2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: .3s;
+}
+
+button:hover {
+    background: #064b9c;
+    transform: translateY(-2px);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th,td {
+    border: 1px solid #d6e5f7;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+th {
+    background: #0874d8;
+    color: white;
+}
+
+td {
+    color: #40536d;
+}
+
+.info-texto {
+    color: #526782;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.bloque-info {
+    background: #f4f8ff;
+    border-left: 5px solid #1685e8;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 12px;
+}
+
+.bloque-info h3 {
+    margin-top: 0;
+}
+
+.video-contenedor {
+    background: #f0f6ff;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.video-contenedor p {
+    color: #526782;
+    line-height: 1.7;
+}
+
+.video-icono {
+    font-size: 45px;
+}
+
+.extra {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 22px;
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    box-shadow: 0 6px 20px rgba(0,80,170,.10);
+    text-align: center;
+}
+
+.extra p {
+    color: #526782;
+    line-height: 1.8;
+}
+
+.botones-finales {
+    text-align: center;
+    padding: 10px 15px 30px;
+}
+
+.btn-inscripciones {
+    background: linear-gradient(135deg,#0752ad,#1685e8);
+    padding: 14px 25px;
+}
+
+.btn-volver {
+    background: #e1efff;
+    color: #0752ad;
+    padding: 14px 25px;
+}
+
+footer {
+    background: linear-gradient(135deg,#0752ad,#1685e8);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media(max-width:850px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+
+@media(max-width:500px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .bienvenida h2 {
+        font-size: 21px;
+    }
+
+    .deporte img {
+        height: 190px;
+    }
+
+    th,td {
+        padding: 9px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deportivo Xochitenco</h1>
+</header>
+
+<div class="bienvenida">
+    <h2>¡Conoce nuestros deportes!</h2>
+    <p>
+        Bienvenidos al Deportivo Xochitenco, ubicado en
+        Chimalhuacán, Estado de México. Este espacio permite
+        realizar actividades deportivas y recreativas como
+        fútbol, básquetbol, atletismo y acondicionamiento físico.
+        Conoce sus instalaciones y descubre sus beneficios.
+    </p>
+</div>
+
+<div class="contenedor">
+
+    <!-- DEPORTES -->
+
+    <section>
+        <h2>🏅 Lista de deportes y actividades</h2>
+
+        <div class="deporte" id="icono"></div>
+
+        <h2 id="nombre">Fútbol</h2>
+
+        <div class="botones-deporte">
+            <button onclick="cambiar(-1)">❮ Anterior</button>
+            <button onclick="cambiar(1)">Siguiente ❯</button>
+        </div>
+
+        <p id="contador"></p>
+
+        <h2>🕒 Horarios de actividades</h2>
+
+        <p class="info-texto">
+            Consulta los horarios disponibles directamente
+            con la administración del deportivo.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+            <tbody id="tablaHorarios"></tbody>
+        </table>
+
+        <p id="sinHorario" class="info-texto"></p>
+    </section>
+
+    <!-- INFORMACIÓN -->
+
+    <section>
+        <h2>📘 Información de la actividad</h2>
+
+        <div class="bloque-info">
+            <h3>¿En qué consiste?</h3>
+            <p id="informacion" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>💪 Beneficios</h3>
+            <p id="beneficios" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>⭐ Importancia</h3>
+            <p id="importancia" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>🤝 Valores que fomenta</h3>
+            <p id="valores" class="info-texto"></p>
+        </div>
+    </section>
+
+    <!-- PREVENCIÓN -->
+
+    <section>
+        <h2>🌱 Deporte y prevención</h2>
+
+        <p id="prevencion" class="info-texto"></p>
+
+        <div class="bloque-info">
+            <h3>Hábitos saludables</h3>
+            <p class="info-texto">
+                Es importante mantener una alimentación equilibrada,
+                descansar lo suficiente, hidratarse durante el ejercicio
+                y respetar los límites del propio cuerpo.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Convivencia y respeto</h3>
+            <p class="info-texto">
+                El deporte ayuda a convivir con otras personas,
+                compartir experiencias y aprender a respetar las reglas.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Actividad física para todos</h3>
+            <p class="info-texto">
+                Cada persona puede encontrar una actividad que se adapte
+                a sus gustos e intereses. Lo importante es participar
+                de forma segura y disfrutar el aprendizaje.
+            </p>
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+
+    <section>
+        <h2>🎬 Videos del deporte</h2>
+
+        <div class="video-contenedor">
+            <div class="video-icono">▶️</div>
+
+            <h3 id="tituloVideo">Videos de Fútbol</h3>
+
+            <p id="descripcionVideo">
+                Encuentra videos relacionados con la actividad seleccionada.
+            </p>
+
+            <button onclick="abrirVideo()">Ver videos</button>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Aprende y conoce más</h3>
+            <p class="info-texto">
+                Los videos deportivos permiten conocer reglas,
+                técnicas básicas, ejercicios y demostraciones
+                de cada disciplina.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- INFORMACIÓN GENERAL -->
+
+<div class="extra">
+    <h2>🏆 El deporte transforma vidas</h2>
+
+    <p>
+        El Deportivo Xochitenco es un espacio para fomentar
+        la actividad física, la recreación y la convivencia
+        entre los habitantes de Chimalhuacán.
+    </p>
+
+    <p>
+        Entre sus instalaciones se encuentran una cancha
+        de fútbol con pasto sintético, una trotapista,
+        ejercitadores y una cancha de usos múltiples.
+        Estos espacios permiten realizar diferentes
+        actividades para mantener una vida activa.
+    </p>
+</div>
+
+<!-- NAVEGACIÓN -->
+
+<div class="botones-finales">
+
+    <button class="btn-inscripciones"
+        onclick="inscripciones()">
+        📝 Ir a Inscripciones
+    </button>
+
+    <button class="btn-volver"
+        onclick="regresar()">
+        Volver al menú principal
+    </button>
+
+</div>
+
+<footer>
+    DEPORTIVO XOCHITENCO | Promoviendo el deporte y la convivencia
+</footer>
+
+<script>
+
+const deportes = [
+
+{
+    nombre: "Fútbol",
+    imagen: "static/imagenes/futbol.jpg",
+
+    informacion:
+    "El fútbol es un deporte de equipo en el que dos equipos intentan introducir un balón en la portería contraria para conseguir goles. Se practica en una cancha y requiere coordinación, velocidad y trabajo en equipo.",
+
+    beneficios:
+    "Ayuda a desarrollar la resistencia, coordinación, agilidad y concentración. También fomenta la comunicación y la colaboración entre compañeros.",
+
+    importancia:
+    "Es importante porque promueve la actividad física, la convivencia y el trabajo en equipo.",
+
+    valores:
+    "Respeto, compañerismo, disciplina, responsabilidad y solidaridad.",
+
+    prevencion:
+    "Practicar fútbol permite aprovechar el tiempo libre en una actividad saludable. Es importante realizar calentamientos y seguir las indicaciones del entrenador.",
+
+    busqueda: "futbol reglas ejercicios fundamentos deportivos",
+
+    horarios: []
+},
+
+{
+    nombre: "Básquetbol",
+    imagen: "static/imagenes/basquetbol.jpg",
+
+    informacion:
+    "El básquetbol es un deporte en el que dos equipos intentan introducir un balón en la canasta contraria para conseguir puntos. Requiere pases, lanzamientos y desplazamientos.",
+
+    beneficios:
+    "Desarrolla la coordinación, agilidad, equilibrio y resistencia. También mejora la concentración y la comunicación.",
+
+    importancia:
+    "Promueve la cooperación, la convivencia y la capacidad de trabajar en equipo.",
+
+    valores:
+    "Compañerismo, respeto, cooperación, responsabilidad y disciplina.",
+
+    prevencion:
+    "Es una actividad que ayuda a mantener una vida activa y fomenta relaciones positivas con otras personas.",
+
+    busqueda: "basquetbol reglas fundamentos ejercicios",
+
+    horarios: []
+},
+
+{
+    nombre: "Atletismo y caminata",
+    imagen: "static/imagenes/atletismo.jpg",
+
+    informacion:
+    "El atletismo reúne actividades como carreras, caminatas y diferentes pruebas de movimiento. En el Deportivo Xochitenco se puede aprovechar la trotapista para realizar actividad física.",
+
+    beneficios:
+    "Favorece la resistencia cardiovascular, coordinación y movilidad. También ayuda a mejorar la concentración.",
+
+    importancia:
+    "Permite mantener una rutina activa y desarrollar constancia y perseverancia.",
+
+    valores:
+    "Esfuerzo, disciplina, perseverancia, responsabilidad y respeto.",
+
+    prevencion:
+    "La actividad física permite utilizar el tiempo libre de manera saludable. Es importante hidratarse y respetar los periodos de descanso.",
+
+    busqueda: "atletismo carreras caminata ejercicios",
+
+    horarios: []
+},
+
+{
+    nombre: "Acondicionamiento físico",
+    imagen: "static/imagenes/ejercicio.jpg",
+
+    informacion:
+    "El acondicionamiento físico consiste en realizar actividades y ejercicios para mejorar las capacidades físicas. En el deportivo existen ejercitadores al aire libre que permiten realizar diferentes movimientos.",
+
+    beneficios:
+    "Ayuda a desarrollar coordinación, movilidad, resistencia y fuerza. También favorece el bienestar general.",
+
+    importancia:
+    "Es importante porque permite desarrollar hábitos saludables y mantener una vida activa.",
+
+    valores:
+    "Constancia, responsabilidad, disciplina y perseverancia.",
+
+    prevencion:
+    "Realizar ejercicio de manera responsable ayuda a mantener hábitos positivos. Es importante utilizar correctamente los ejercitadores y respetar las indicaciones de seguridad.",
+
+    busqueda: "acondicionamiento fisico ejercicios al aire libre",
+
+    horarios: []
+}
+
+];
+
+let actual = 0;
+
+// MOSTRAR INFORMACIÓN
+
+function mostrarDeporte() {
+
+    let d = deportes[actual];
+
+    document.getElementById("nombre").textContent = d.nombre;
+
+    document.getElementById("icono").innerHTML =
+        `<img src="${d.imagen}" alt="Imagen de ${d.nombre}">`;
+
+    document.getElementById("informacion").textContent = d.informacion;
+
+    document.getElementById("beneficios").textContent = d.beneficios;
+
+    document.getElementById("importancia").textContent = d.importancia;
+
+    document.getElementById("valores").textContent = d.valores;
+
+    document.getElementById("prevencion").textContent = d.prevencion;
+
+    document.getElementById("contador").textContent =
+        (actual + 1) + " de " + deportes.length;
+
+    document.getElementById("tituloVideo").textContent =
+        "Videos de " + d.nombre;
+
+    document.getElementById("descripcionVideo").textContent =
+        "Encuentra videos, ejercicios y demostraciones relacionados con " +
+        d.nombre + ".";
+
+    let tabla = document.getElementById("tablaHorarios");
+
+    let mensaje = document.getElementById("sinHorario");
+
+    tabla.innerHTML = "";
+
+    if (d.horarios.length === 0) {
+
+        mensaje.textContent =
+            "No se encontraron horarios oficiales publicados. " +
+            "Consulta los días y horarios con la administración del deportivo.";
+
+    } else {
+
+        mensaje.textContent = "";
+
+        d.horarios.forEach(horario => {
+
+            tabla.innerHTML += `
+                <tr>
+                    <td>${horario[0]}</td>
+                    <td>${horario[1]}</td>
+                </tr>
+            `;
+
+        });
+    }
+}
+
+// CAMBIAR DEPORTE
+
+function cambiar(direccion) {
+
+    actual += direccion;
+
+    if (actual < 0) {
+        actual = deportes.length - 1;
+    }
+
+    if (actual >= deportes.length) {
+        actual = 0;
+    }
+
+    mostrarDeporte();
+}
+
+// ABRIR VIDEOS
+
+function abrirVideo() {
+
+    let deporte = deportes[actual];
+
+    let enlace =
+        "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(deporte.busqueda);
+
+    window.open(enlace, "_blank");
+}
+
+// INSCRIPCIONES
+
+function inscripciones() {
+    window.location.href = "/inscripciones3";
+}
+
+// REGRESAR AL MENÚ
+
+function regresar() {
+    window.location.href = "/menudedeportivo3";
+}
+
+// INICIAR
+
+mostrarDeporte();
+
+</script>
+
+</body>
+</html>

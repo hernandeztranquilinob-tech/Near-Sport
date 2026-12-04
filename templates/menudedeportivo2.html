@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menú del Deportivo Herreros</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f2f7ff;
+            color: #203354;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 75, 160, 0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .bienvenida {
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
+
+        .bienvenida h2 {
+            color: #0752ad;
+            font-size: 30px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .bienvenida p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 35px 20px 45px;
+        }
+
+        .opcion {
+            background: white;
+            width: 290px;
+            padding: 32px 24px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(37, 99, 180, 0.10);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .opcion:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(37, 99, 180, 0.17);
+        }
+
+        .icono {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            background: #e5f1ff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .opcion h3 {
+            color: #0752ad;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .opcion p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 70px;
+        }
+
+        .opcion button {
+            background: linear-gradient(135deg, #0874d8, #2998f2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .opcion button:hover {
+            background: #064b9c;
+            transform: scale(1.04);
+        }
+
+        .volver {
+            display: block;
+            margin: 5px auto 40px;
+            padding: 13px 27px;
+            background: #e1efff;
+            color: #0752ad;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #c8e1ff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            .bienvenida h2 {
+                font-size: 24px;
+            }
+
+            .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .opcion {
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Deportivo Herreros ⚽</h1>
+    </header>
+
+    <div class="bienvenida">
+
+        <h2>¡Bienvenido al Deportivo Herreros!</h2>
+
+        <p>
+            Conoce los servicios, beneficios y actividades
+            que ofrece este gran espacio deportivo.
+        </p>
+
+    </div>
+
+    <nav class="menu">
+
+        <!-- AVISOS -->
+
+        <div class="opcion">
+
+            <div class="icono">📢</div>
+
+            <h3>Avisos</h3>
+
+            <p>
+                Consulta los comunicados, noticias
+                y avisos importantes del Deportivo Herreros.
+            </p>
+
+            <button onclick="location.href='/avisosh'">
+                Consultar avisos
+            </button>
+
+        </div>
+
+        <!-- BENEFICIOS -->
+
+        <div class="opcion">
+
+            <div class="icono">⭐</div>
+
+            <h3>Beneficios del Deportivo</h3>
+
+            <p>
+                Descubre los beneficios, servicios
+                y ventajas de acudir a este deportivo.
+            </p>
+
+            <button onclick="location.href='/beneficios2'">
+                Ver beneficios
+            </button>
+
+        </div>
+
+        <!-- DEPORTES -->
+
+        <div class="opcion">
+
+            <div class="icono">⚽</div>
+
+            <h3>Deportes</h3>
+
+            <p>
+                Explora las diferentes disciplinas
+                deportivas que puedes practicar y unirte.
+            </p>
+
+            <button onclick="location.href='/deportes2'">
+                Ver deportes
+            </button>
+
+        </div>
+
+        <!-- HORARIOS Y UBICACIONES -->
+
+        <div class="opcion">
+
+            <div class="icono">🗺️</div>
+
+            <h3>Horarios y Ubicaciones</h3>
+
+            <p>
+                Consulta los horarios de atención y la ubicación del Deportivo Herreros.
+            </p>
+
+            <button onclick="location.href='/ubicacion2'">
+                Ver horarios y ubicación
+            </button>
+
+        </div>
+
+        <!-- OPINIONES Y QUEJAS -->
+
+        <div class="opcion">
+
+            <div class="icono">💬</div>
+
+            <h3>Opiniones y Quejas</h3>
+
+            <p>
+                Comparte tu opinión, comentarios,
+                sugerencias o quejas para ayudarnos
+                a mejorar nuestras instalaciones.
+            </p>
+
+            <button onclick="location.href='/opiniones2'">
+                Enviar opinión
+            </button>
+
+        </div>
+
+    </nav>
+
+    <button class="volver" onclick="location.href='/menu'">
+        ← Regresar al menú principal
+    </button>
+
+</body>
+</html>

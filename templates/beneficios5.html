@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficios - Deportivo Las Flores</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            padding: 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0, 75, 160, 0.15);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .introduccion {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .beneficio {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 75, 160, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .beneficio:hover {
+            transform: translateY(-5px);
+        }
+
+        .icono {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .beneficio h2 {
+            color: #0752ad;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .beneficio p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .nota {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 18px;
+            background: #e2efff;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .volver {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 10px;
+            padding: 12px 25px;
+            background: #0752ad;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .volver:hover {
+            background: #1685e8;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Beneficios del Deportivo Las Flores</h1>
+        <p>Conoce las oportunidades que puedes encontrar al inscribirte</p>
+    </header>
+
+    <section class="introduccion">
+        <p>
+            El Deportivo Las Flores representa un espacio para realizar
+            actividades físicas, aprender nuevas disciplinas y convivir
+            con otras personas. Conoce algunos de los servicios y
+            oportunidades que puedes consultar al inscribirte.
+        </p>
+    </section>
+
+    <main class="contenedor">
+
+        <div class="beneficio">
+            <div class="icono">🩺</div>
+            <h2>Orientación médica</h2>
+            <p>
+                Consulta con la administración si existe apoyo médico
+                o facilidades para obtener un certificado médico
+                para las personas inscritas.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🏅</div>
+            <h2>Actividades deportivas</h2>
+            <p>
+                Posibilidad de practicar distintas disciplinas,
+                desarrollar habilidades y mantenerte activo
+                mediante las actividades disponibles.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🏟️</div>
+            <h2>Instalaciones deportivas</h2>
+            <p>
+                Espacios destinados a la práctica de actividades físicas,
+                sujetos a los horarios y condiciones de uso del deportivo.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">👨‍🏫</div>
+            <h2>Orientación deportiva</h2>
+            <p>
+                Oportunidad de recibir indicaciones de instructores
+                para conocer las actividades y mejorar tus habilidades.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🤝</div>
+            <h2>Convivencia</h2>
+            <p>
+                Participa en actividades que promueven el respeto,
+                la cooperación y el trabajo en equipo.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🎉</div>
+            <h2>Eventos deportivos</h2>
+            <p>
+                Infórmate sobre posibles torneos, competencias
+                y encuentros deportivos organizados en las instalaciones.
+            </p>
+        </div>
+
+    </main>
+
+    <div class="nota">
+        <strong>Importante:</strong> Los servicios y actividades pueden variar.
+        Acércate a la administración del Deportivo Las Flores para confirmar
+        los beneficios disponibles, requisitos y horarios.
+    </div>
+
+    <a href="{{ url_for('menudedeportivo5') }}" class="volver">
+        ← Volver al menú del deportivo
+    </a>
+
+</body>
+</html>

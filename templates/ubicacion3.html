@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicación - Deportivo Tlatel Xochitenco</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            padding: 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 18px rgba(0, 75, 160, 0.15);
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .seccion {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(0, 75, 160, 0.08);
+        }
+
+        h2 {
+            color: #0752ad;
+            margin-bottom: 15px;
+        }
+
+        .direccion {
+            line-height: 1.8;
+            color: #526681;
+        }
+
+        .horario {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 5px;
+            border-bottom: 1px solid #e5eef9;
+        }
+
+        .horario:last-child {
+            border-bottom: none;
+        }
+
+        .dia {
+            font-weight: 600;
+        }
+
+        .hora {
+            color: #63738b;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .nota {
+            background: #f2f7ff;
+            color: #526681;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .mapa {
+            width: 100%;
+            height: 350px;
+            border: none;
+            border-radius: 14px;
+        }
+
+        .boton {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            padding: 13px;
+            border-radius: 10px;
+            margin-top: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            color: #0752ad;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .seccion {
+                padding: 18px;
+            }
+
+            .mapa {
+                height: 280px;
+            }
+
+            .horario {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deportivo Tlatel Xochitenco</h1>
+    <p>Conoce nuestra ubicación y horarios de atención</p>
+</header>
+
+<main class="contenedor">
+
+    <section class="seccion">
+        <h2>📍 Nuestra ubicación</h2>
+
+        <p class="direccion">
+            Esquina de Altamirano, Barrio Tlatel Xochitenco,
+            C.P. 56366, Chimalhuacán,
+            Estado de México.
+        </p>
+
+        <a
+            class="boton"
+            href="https://www.google.com/maps/search/?api=1&query=Deportivo+Tlatel+Xochitenco+Altamirano+Chimalhuacan"
+            target="_blank"
+            rel="noopener noreferrer">
+            Ver indicaciones en Google Maps
+        </a>
+    </section>
+
+    <section class="seccion">
+        <h2>🗺️ Mapa de ubicación</h2>
+
+        <iframe
+            class="mapa"
+            src="https://maps.google.com/maps?q=Deportivo%20Tlatel%20Xochitenco%20Altamirano%20Chimalhuacan&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </section>
+
+    <section class="seccion">
+        <h2>🕒 Horarios de apertura y cierre</h2>
+
+        <div class="horario">
+            <span class="dia">Lunes a viernes</span>
+            <span class="hora">Por confirmar</span>
+        </div>
+
+        <div class="horario">
+            <span class="dia">Sábado</span>
+            <span class="hora">Por confirmar</span>
+        </div>
+
+        <div class="horario">
+            <span class="dia">Domingo</span>
+            <span class="hora">Por confirmar</span>
+        </div>
+
+        <p class="nota">
+            Los horarios de apertura y cierre están pendientes
+            de confirmación con la administración del deportivo.
+        </p>
+    </section>
+
+    <a class="volver" href="{{ url_for('menudedeportivo3') }}">
+        ← Volver al menú del deportivo
+    </a>
+
+</main>
+
+</body>
+</html>

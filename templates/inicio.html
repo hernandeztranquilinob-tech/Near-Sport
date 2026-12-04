@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NearSport - Inicio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7ff;
+            color: #203354;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 75, 160, 0.13);
+        }
+
+        .encabezado {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .logo {
+            width: 105px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .encabezado h1 {
+            font-size: 32px;
+        }
+
+        .encabezado p {
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .contenido {
+            padding: 30px;
+        }
+
+        .contenido h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #71829a;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .seccion {
+            background: #f8fbff;
+            border: 1px solid #e1edfa;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .seccion h3 {
+            color: #0752ad;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .seccion p {
+            color: #71829a;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .boton {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 9px;
+            border: none;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .principal {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+        }
+
+        .secundario {
+            background: white;
+            color: #0752ad;
+            border: 1px solid #1685e8;
+        }
+
+        .admin {
+            background: #203354;
+            color: white;
+        }
+
+        .campo {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbdcf0;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .campo input:focus {
+            border-color: #1685e8;
+        }
+
+        .mensaje {
+            padding: 11px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #eaf3ff;
+            color: #0752ad;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .pie {
+            text-align: center;
+            color: #8a9bb0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .contenido {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header class="encabezado">
+
+            <img src="{{ url_for('static', filename='imagenes/logo.jpg') }}"
+                 alt="Logo NearSport" class="logo">
+
+            <h1>NearSport</h1>
+
+            <p>Encuentra tu espacio deportivo ideal</p>
+
+        </header>
+
+        <main class="contenido">
+
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    {% for mensaje in mensajes %}
+                        <div class="mensaje">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <h2>¡Bienvenido!</h2>
+
+            <p class="descripcion">
+                Explora, participa y descubre los espacios deportivos.
+            </p>
+
+            <!-- ACCESO DE USUARIOS -->
+
+            <section class="seccion">
+
+                <h3>👤 Acceso de usuario</h3>
+
+                <p>
+                    Crea una cuenta o inicia sesión para acceder
+                    a los servicios de NearSport.
+                </p>
+
+                <a href="{{ url_for('registro') }}"
+                   class="boton principal">
+                    Crear cuenta
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="boton secundario">
+                    Iniciar sesión
+                </a>
+
+            </section>
+
+            <!-- ACCESO DE ADMINISTRADOR -->
+
+            <section class="seccion">
+
+                <h3>🔐 Administrador</h3>
+
+                <p>
+                    Introduce la clave compartida para continuar al acceso personal de administrador.
+                </p>
+
+                <button type="button" class="boton admin"
+                        onclick="mostrarAdmin()">
+                    Acceso de administrador
+                </button>
+
+                <div class="campo" id="campoAdmin">
+
+                    <form action="{{ url_for('acceso_admin') }}"
+                          method="POST">
+
+                        <input type="password"
+                               name="clave_acceso_admin"
+                               placeholder="Clave única de acceso"
+                               required>
+
+                        <button type="submit"
+                                class="boton principal">
+                            Continuar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <div class="pie">
+                © 2026 NearSport - Todos los derechos reservados.
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        function mostrarAdmin() {
+
+            const campo = document.getElementById("campoAdmin");
+
+            if (campo.style.display === "block") {
+                campo.style.display = "none";
+            } else {
+                campo.style.display = "block";
+            }
+
+        }
+    </script>
+
+</body>
+</html>

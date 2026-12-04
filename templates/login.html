@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión - NearSport</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7ff;
+            color: #203354;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 75, 160, 0.13);
+        }
+
+        .encabezado {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        .encabezado h1 {
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .encabezado p {
+            font-size: 13px;
+        }
+
+        .formulario {
+            padding: 30px;
+        }
+
+        .introduccion {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .introduccion h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .introduccion p {
+            color: #71829a;
+            font-size: 13px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbdcf0;
+            border-radius: 9px;
+            outline: none;
+            background: #f8fbff;
+            font-size: 13px;
+        }
+
+        .campo input:focus {
+            border-color: #1685e8;
+            box-shadow: 0 0 0 3px rgba(22, 133, 232, 0.10);
+        }
+
+        .boton {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            opacity: 0.92;
+        }
+
+        .mensaje {
+            padding: 11px;
+            border-radius: 8px;
+            background: #eaf3ff;
+            color: #0752ad;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 17px;
+        }
+
+        .enlace {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 22px;
+        }
+
+        .enlace a {
+            color: #0875d1;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 17px;
+            color: #71829a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            .formulario {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header class="encabezado">
+            <h1>NearSport</h1>
+            <p>Bienvenido de nuevo</p>
+        </header>
+
+        <main class="formulario">
+
+            <div class="introduccion">
+                <h2>Iniciar sesión</h2>
+                <p>Ingresa tus datos para acceder a tu cuenta.</p>
+            </div>
+
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    {% for mensaje in mensajes %}
+                        <div class="mensaje">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Escribe tu contraseña"
+                        required>
+                </div>
+
+                <button type="submit" class="boton">
+                    Entrar a NearSport
+                </button>
+
+            </form>
+
+            <div class="enlace">
+                ¿Todavía no tienes una cuenta?
+                <a href="{{ url_for('registro') }}">Regístrate aquí</a>
+            </div>
+
+            <a href="{{ url_for('inicio') }}" class="volver">
+                ← Volver al inicio
+            </a>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

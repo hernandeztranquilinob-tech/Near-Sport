@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deportes - Deportivo Las Flores</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f2f7ff;
+    color: #203354;
+}
+
+header {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    box-shadow: 0 4px 15px rgba(0, 70, 150, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 30px 15px 15px;
+}
+
+.bienvenida h2 {
+    color: #0752ad;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.bienvenida p {
+    color: #526782;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(0, 80, 170, 0.10);
+}
+
+h2 {
+    color: #0752ad;
+    text-align: center;
+    margin-top: 5px;
+}
+
+h3 {
+    color: #0752ad;
+}
+
+.deporte {
+    margin: 18px auto;
+    text-align: center;
+}
+
+.deporte img {
+    width: 100%;
+    max-width: 430px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 70, 150, 0.15);
+}
+
+#nombre {
+    text-align: center;
+    font-size: 25px;
+    color: #0752ad;
+}
+
+#contador {
+    color: #64748b;
+    text-align: center;
+    font-weight: 600;
+}
+
+.botones-deporte {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: linear-gradient(135deg, #0874d8, #2998f2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #064b9c;
+    transform: translateY(-2px);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th, td {
+    border: 1px solid #d6e5f7;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+th {
+    background: #0874d8;
+    color: white;
+}
+
+td {
+    color: #40536d;
+}
+
+.info-texto {
+    color: #526782;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.bloque-info {
+    background: #f4f8ff;
+    border-left: 5px solid #1685e8;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 12px;
+}
+
+.bloque-info h3 {
+    margin-top: 0;
+}
+
+.video-contenedor {
+    background: #f0f6ff;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.video-contenedor p {
+    color: #526782;
+    line-height: 1.7;
+}
+
+.video-icono {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.extra {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 22px;
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    box-shadow: 0 6px 20px rgba(0, 80, 170, 0.10);
+    text-align: center;
+}
+
+.extra p {
+    color: #526782;
+    line-height: 1.8;
+}
+
+.botones-finales {
+    text-align: center;
+    padding: 10px 15px 30px;
+}
+
+.btn-inscripciones {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    padding: 14px 25px;
+}
+
+.btn-volver {
+    background: #e1efff;
+    color: #0752ad;
+    padding: 14px 25px;
+}
+
+footer {
+    background: linear-gradient(135deg, #0752ad, #1685e8);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media(max-width: 850px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .bienvenida h2 {
+        font-size: 21px;
+    }
+
+    .deporte img {
+        height: 190px;
+    }
+
+    th, td {
+        padding: 9px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deportivo Las Flores</h1>
+</header>
+
+<div class="bienvenida">
+    <h2>¡Conoce nuestros deportes!</h2>
+    <p>
+        En el Deportivo Las Flores contamos con diferentes espacios
+        deportivos que permiten realizar actividades físicas y
+        recreativas. Explora cada actividad, conoce sus características,
+        beneficios y la importancia de mantenerte activo.
+    </p>
+</div>
+
+<div class="contenedor">
+
+    <!-- LISTA DE DEPORTES Y HORARIOS -->
+    <section>
+        <h2>🏅 Lista de deportes</h2>
+
+        <div class="deporte" id="icono"></div>
+
+        <h2 id="nombre">Fútbol</h2>
+
+        <div class="botones-deporte">
+            <button onclick="cambiar(-1)">❮ Anterior</button>
+            <button onclick="cambiar(1)">Siguiente ❯</button>
+        </div>
+
+        <p id="contador"></p>
+
+        <h2>🕒 Horarios de actividades</h2>
+
+        <p class="info-texto">
+            Consulta los días y horarios disponibles para cada disciplina.
+            Te recomendamos revisar la información antes de asistir.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaHorarios"></tbody>
+        </table>
+
+        <p id="sinHorario" class="info-texto"></p>
+    </section>
+
+    <!-- INFORMACIÓN COMPLETA -->
+    <section>
+        <h2>📘 Información del deporte</h2>
+
+        <div class="bloque-info">
+            <h3>¿En qué consiste?</h3>
+            <p id="informacion" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>💪 Beneficios</h3>
+            <p id="beneficios" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>⭐ Importancia</h3>
+            <p id="importancia" class="info-texto"></p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>🤝 Valores que fomenta</h3>
+            <p id="valores" class="info-texto"></p>
+        </div>
+    </section>
+
+    <!-- PREVENCIÓN Y HÁBITOS SALUDABLES -->
+    <section>
+        <h2>🌱 Deporte y prevención</h2>
+
+        <p id="prevencion" class="info-texto"></p>
+
+        <div class="bloque-info">
+            <h3>Hábitos saludables</h3>
+            <p class="info-texto">
+                Para disfrutar de cualquier actividad deportiva es importante
+                mantener una alimentación equilibrada, descansar lo suficiente,
+                hidratarse durante el ejercicio y respetar los límites del
+                propio cuerpo.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Convivencia y respeto</h3>
+            <p class="info-texto">
+                El deporte también es una oportunidad para conocer personas,
+                compartir experiencias y aprender a convivir. Respetar las
+                reglas, escuchar a los compañeros y aceptar las diferencias
+                ayuda a construir un ambiente deportivo positivo.
+            </p>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Actividad física para todos</h3>
+            <p class="info-texto">
+                Cada persona puede encontrar una disciplina que se adapte a
+                sus gustos e intereses. Lo importante es participar de forma
+                segura, constante y disfrutar el aprendizaje.
+            </p>
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section>
+        <h2>🎬 Videos del deporte</h2>
+
+        <div class="video-contenedor">
+            <div class="video-icono">▶️</div>
+
+            <h3 id="tituloVideo">Videos de Fútbol</h3>
+
+            <p id="descripcionVideo">
+                Encuentra videos relacionados con el deporte seleccionado.
+            </p>
+
+            <button onclick="abrirVideo()">Ver videos</button>
+        </div>
+
+        <div class="bloque-info">
+            <h3>Aprende y conoce más</h3>
+            <p class="info-texto">
+                Los videos deportivos permiten conocer las reglas,
+                técnicas básicas, ejercicios y demostraciones de cada
+                disciplina. Son un complemento para aprender y comprender
+                mejor cada actividad.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- INFORMACIÓN GENERAL -->
+<div class="extra" id="extra">
+    <h2>🏆 El deporte transforma vidas</h2>
+
+    <p>
+        Practicar deporte es una forma positiva de aprovechar el tiempo libre,
+        desarrollar habilidades y cuidar la salud. Además de mejorar la
+        condición física, las actividades deportivas ayudan a fortalecer
+        la confianza, la responsabilidad, la perseverancia y el respeto.
+    </p>
+
+    <p>
+        En el Deportivo Las Flores puedes conocer distintas actividades,
+        descubrir nuevos intereses y participar en espacios que fomentan
+        la convivencia y el bienestar de la comunidad.
+    </p>
+</div>
+
+<!-- BOTONES DE NAVEGACIÓN -->
+<div class="botones-finales">
+
+    <button class="btn-inscripciones"
+        onclick="inscripciones()">
+        📝 Ir a Inscripciones
+    </button>
+
+    <button class="btn-volver"
+        onclick="regresar()">
+        Volver al menú principal
+    </button>
+
+</div>
+
+<footer>
+    DEPORTIVO LAS FLORES | Promoviendo el deporte y la convivencia
+</footer>
+
+<script>
+
+const deportes = [
+
+{
+nombre: "Fútbol",
+imagen: "static/imagenes/futbol.jpg",
+
+informacion: "El fútbol es un deporte de equipo en el que participan dos equipos de once jugadores. Su objetivo principal es introducir el balón en la portería contraria para conseguir goles. Se practica en una cancha rectangular y requiere habilidades como el pase, el control del balón, el regate y el tiro.",
+
+beneficios: "Favorece la resistencia cardiovascular, la coordinación, la agilidad y el equilibrio. También ayuda a desarrollar la concentración, la capacidad de reacción y la comunicación. Al ser una actividad grupal, permite aprender a colaborar y alcanzar objetivos en conjunto.",
+
+importancia: "El fútbol promueve la actividad física y la convivencia. Enseña a respetar las reglas, trabajar en equipo y reconocer tanto los logros como los errores.",
+
+valores: "Trabajo en equipo, respeto, compañerismo, responsabilidad, disciplina y solidaridad.",
+
+prevencion: "La práctica del fútbol ayuda a aprovechar el tiempo libre en una actividad saludable y recreativa. Favorece la convivencia y permite desarrollar relaciones positivas. Es importante calentar antes de jugar y respetar las reglas.",
+
+busqueda: "futbol deporte reglas ejercicios",
+
+horarios: []
+},
+
+{
+nombre: "Básquetbol",
+imagen: "static/imagenes/basquetbol.jpg",
+
+informacion: "El básquetbol es un deporte de equipo en el que dos grupos de cinco jugadores intentan introducir un balón en la canasta contraria para conseguir puntos. Se juega en una cancha rectangular y requiere habilidades como el bote, los pases y los lanzamientos.",
+
+beneficios: "Contribuye al desarrollo de la coordinación, agilidad, equilibrio y resistencia. También favorece la concentración, la rapidez de reacción y la comunicación.",
+
+importancia: "El básquetbol promueve la cooperación, el respeto y la convivencia. Enseña a trabajar en equipo, seguir instrucciones y tomar decisiones durante el juego.",
+
+valores: "Compañerismo, respeto, cooperación, responsabilidad, disciplina y solidaridad.",
+
+prevencion: "Practicar básquetbol ayuda a aprovechar el tiempo libre en una actividad saludable. Promueve amistades positivas y fomenta la constancia. Es importante calentar antes de jugar y respetar las reglas.",
+
+busqueda: "basquetbol deporte fundamentos ejercicios",
+
+horarios: []
+},
+
+{
+nombre: "Atletismo",
+imagen: "static/imagenes/atletismo.jpg",
+
+informacion: "El atletismo es una disciplina deportiva que reúne diferentes pruebas, como carreras, saltos y lanzamientos. Se practica en pistas y espacios adecuados. Cada modalidad requiere habilidades específicas, como velocidad, resistencia, coordinación y precisión.",
+
+beneficios: "Contribuye a mejorar la resistencia cardiovascular, la coordinación, la agilidad y la capacidad de movimiento. También favorece la concentración y la constancia.",
+
+importancia: "El atletismo permite desarrollar habilidades físicas y fomenta la superación personal. Enseña a reconocer los avances propios y mantener la perseverancia.",
+
+valores: "Esfuerzo, perseverancia, disciplina, honestidad, compromiso y respeto.",
+
+prevencion: "El atletismo ayuda a mantener una rutina activa y aprovechar el tiempo libre en actividades saludables. Es importante realizar calentamientos, hidratarse y respetar los periodos de descanso.",
+
+busqueda: "atletismo carreras saltos ejercicios",
+
+horarios: []
+},
+
+{
+nombre: "Acondicionamiento físico",
+imagen: "static/imagenes/ejercicio.jpg",
+
+informacion: "El acondicionamiento físico reúne ejercicios que ayudan a desarrollar distintas capacidades del cuerpo. Puede incluir movimientos de fuerza, movilidad, coordinación y resistencia. En el Deportivo Las Flores se cuenta con espacios y aparatos para realizar actividad física al aire libre.",
+
+beneficios: "Ayuda a desarrollar la coordinación, movilidad, resistencia y fuerza. También favorece la constancia y la concentración.",
+
+importancia: "Es importante porque permite mantener una vida activa, mejorar las capacidades físicas y aprovechar los espacios deportivos de la comunidad.",
+
+valores: "Responsabilidad, disciplina, perseverancia, constancia y respeto.",
+
+prevencion: "Realizar actividad física de manera responsable permite aprovechar el tiempo libre y mantener hábitos saludables. Es importante utilizar correctamente los aparatos, calentar antes de ejercitarse y respetar las indicaciones de seguridad.",
+
+busqueda: "acondicionamiento fisico ejercicios al aire libre",
+
+horarios: []
+}
+
+];
+
+let actual = 0;
+
+// MOSTRAR INFORMACIÓN Y HORARIOS
+function mostrarDeporte() {
+
+    let d = deportes[actual];
+
+    document.getElementById("nombre").textContent = d.nombre;
+
+    document.getElementById("icono").innerHTML =
+        `<img src="${d.imagen}" alt="Imagen de ${d.nombre}">`;
+
+    document.getElementById("informacion").textContent = d.informacion;
+
+    document.getElementById("beneficios").textContent = d.beneficios;
+
+    document.getElementById("importancia").textContent = d.importancia;
+
+    document.getElementById("valores").textContent = d.valores;
+
+    document.getElementById("prevencion").textContent = d.prevencion;
+
+    document.getElementById("contador").textContent =
+        (actual + 1) + " de " + deportes.length;
+
+    document.getElementById("tituloVideo").textContent =
+        "Videos de " + d.nombre;
+
+    document.getElementById("descripcionVideo").textContent =
+        "Encuentra videos, ejercicios, reglas y demostraciones relacionadas con " +
+        d.nombre + " para conocer más sobre esta disciplina.";
+
+    let tabla = document.getElementById("tablaHorarios");
+
+    let mensaje = document.getElementById("sinHorario");
+
+    tabla.innerHTML = "";
+
+    if (d.horarios.length === 0) {
+
+        mensaje.textContent =
+            "Por el momento no se cuenta con un horario registrado para esta actividad. Consulta con la administración del deportivo para obtener información actualizada.";
+
+    } else {
+
+        mensaje.textContent = "";
+
+        d.horarios.forEach(horario => {
+
+            tabla.innerHTML += `
+                <tr>
+                    <td>${horario[0]}</td>
+                    <td>${horario[1]}</td>
+                </tr>
+            `;
+
+        });
+
+    }
+
+}
+
+// CAMBIAR DE DEPORTE
+function cambiar(direccion) {
+
+    actual += direccion;
+
+    if (actual < 0) {
+        actual = deportes.length - 1;
+    }
+
+    if (actual >= deportes.length) {
+        actual = 0;
+    }
+
+    mostrarDeporte();
+
+}
+
+// ABRIR VIDEOS
+function abrirVideo() {
+
+    let deporte = deportes[actual];
+
+    let enlace = "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(deporte.busqueda);
+
+    window.open(enlace, "_blank");
+
+}
+
+// IR A LA INTERFAZ DE INSCRIPCIONES
+function inscripciones() {
+
+    window.location.href = "/inscripciones5";
+
+}
+
+// REGRESAR AL MENÚ PRINCIPAL
+function regresar() {
+
+    window.location.href = "/menudedeportivo5";
+
+}
+
+// INICIAR PÁGINA
+mostrarDeporte();
+
+</script>
+</body>
+</html>

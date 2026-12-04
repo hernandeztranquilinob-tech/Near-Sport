@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Administrativo - NearSport</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 18px rgba(0, 75, 160, 0.15);
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .cerrar {
+            background: white;
+            color: #0752ad;
+            padding: 10px 17px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .bienvenida {
+            margin-bottom: 25px;
+        }
+
+        .bienvenida h2 {
+            font-size: 23px;
+        }
+
+        .bienvenida p {
+            color: #71829a;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .estadistica {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 75, 160, 0.06);
+        }
+
+        .estadistica span {
+            font-size: 27px;
+        }
+
+        .estadistica h3 {
+            font-size: 25px;
+            color: #0752ad;
+            margin-top: 8px;
+        }
+
+        .estadistica p {
+            font-size: 13px;
+            color: #71829a;
+        }
+
+        .seccion {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 23px;
+            box-shadow: 0 4px 15px rgba(0, 75, 160, 0.06);
+            scroll-margin-top: 20px;
+        }
+
+        .seccion h2 {
+            font-size: 19px;
+            margin-bottom: 17px;
+            color: #0752ad;
+        }
+
+        .navegacion {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .navegacion a {
+            text-decoration: none;
+            color: #0752ad;
+            background: #eaf3ff;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbdcf0;
+            border-radius: 9px;
+            outline: none;
+            background: #f8fbff;
+            font-size: 13px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #1685e8;
+        }
+
+        .boton {
+            display: inline-block;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 17px;
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e7eff8;
+        }
+
+        th {
+            color: #0752ad;
+            background: #f3f8ff;
+        }
+
+        .estado {
+            display: inline-block;
+            background: #eaf3ff;
+            color: #0752ad;
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+        }
+
+        .vacio {
+            color: #71829a;
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .pie {
+            text-align: center;
+            padding: 25px;
+            color: #71829a;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .resumen {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            .seccion {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>NearSport | Administración</h1>
+        <p>Panel de control del {{ deportivo }}</p>
+    </div>
+
+    <a href="{{ url_for('cerrar_sesion') }}" class="cerrar">
+        Cerrar sesión
+    </a>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>¡Bienvenido, administrador!</h2>
+        <p>
+            Desde aquí puedes administrar los avisos, opiniones
+            e inscripciones de tu deportivo.
+        </p>
+    </section>
+
+    <nav class="navegacion">
+        <a href="#avisos">📢 Avisos</a>
+        <a href="#opiniones">💬 Opiniones</a>
+        <a href="#inscripciones">📋 Inscripciones</a>
+    </nav>
+
+    <!-- RESUMEN -->
+
+    <section class="resumen">
+
+        <div class="estadistica">
+            <span>📢</span>
+            <h3>{{ avisos|length }}</h3>
+            <p>Avisos publicados</p>
+        </div>
+
+        <div class="estadistica">
+            <span>💬</span>
+            <h3>{{ opiniones|length }}</h3>
+            <p>Opiniones recibidas</p>
+        </div>
+
+        <div class="estadistica">
+            <span>📋</span>
+            <h3>{{ inscripciones|length }}</h3>
+            <p>Inscripciones recibidas</p>
+        </div>
+
+    </section>
+
+    <!-- AVISOS -->
+
+    <section class="seccion" id="avisos">
+
+        <h2>📢 Administrar avisos</h2>
+
+        <form action="{{ url_for('publicar_aviso') }}" method="POST">
+
+            <div class="campo">
+                <label for="titulo">Título del aviso</label>
+                <input type="text" id="titulo" name="titulo"
+                       placeholder="Escribe el título" required>
+            </div>
+
+            <div class="campo">
+                <label for="mensaje">Contenido del aviso</label>
+                <textarea id="mensaje" name="mensaje"
+                          placeholder="Escribe el aviso para los usuarios"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="boton">
+                Publicar aviso
+            </button>
+
+        </form>
+
+        <div class="tabla-contenedor" style="margin-top: 25px;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Mensaje</th>
+                        <th>Fecha</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for aviso in avisos %}
+                    <tr>
+                        <td>{{ aviso.titulo }}</td>
+                        <td>{{ aviso.mensaje }}</td>
+                        <td>{{ aviso.fecha }}</td>
+                        <td>
+                            <form action="{{ url_for('eliminar_aviso', id=aviso.id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('¿Eliminar este aviso?')">
+                                <button type="submit" class="boton">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="vacio">
+                            Todavía no hay avisos publicados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- OPINIONES -->
+
+    <section class="seccion" id="opiniones">
+
+        <h2>💬 Opiniones de los usuarios</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Opinión</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for opinion in opiniones %}
+                    <tr>
+                        <td>{{ opinion.nombre }}</td>
+                        <td>{{ opinion.mensaje }}</td>
+                        <td>{{ opinion.fecha }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="vacio">
+                            Todavía no hay opiniones recibidas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- INSCRIPCIONES -->
+
+    <section class="seccion" id="inscripciones">
+
+        <h2>📋 Solicitudes de inscripción</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Actividad</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Actualizar estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for inscripcion in inscripciones %}
+                    <tr>
+                        <td>{{ inscripcion.nombre }}</td>
+                        <td>{{ inscripcion.actividad }}</td>
+                        <td>{{ inscripcion.fecha }}</td>
+                        <td>
+                            <span class="estado">
+                                {{ inscripcion.estado }}
+                            </span>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('actualizar_inscripcion', id=inscripcion.id) }}"
+                                  method="POST">
+
+                                <select name="estado" required>
+                                    <option value="Pendiente"
+                                        {% if inscripcion.estado == 'Pendiente' %}selected{% endif %}>
+                                        Pendiente
+                                    </option>
+
+                                    <option value="Aprobada"
+                                        {% if inscripcion.estado == 'Aprobada' %}selected{% endif %}>
+                                        Aprobada
+                                    </option>
+
+                                    <option value="Rechazada"
+                                        {% if inscripcion.estado == 'Rechazada' %}selected{% endif %}>
+                                        Rechazada
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="boton"
+                                        style="margin-top: 7px;">
+                                    Guardar
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="vacio">
+                            Todavía no hay solicitudes de inscripción.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="pie">
+    © 2026 NearSport - Panel administrativo
+</footer>
+
+</body>
+</html>

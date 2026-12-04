@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Área Recreativa Artesanos | NearSport</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f7ff;
+            color: #203354;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0752ad, #1685e8);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0, 75, 160, 0.15);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .contenedor {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .seccion {
+            background: white;
+            padding: 25px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 75, 160, 0.08);
+        }
+
+        h2 {
+            color: #0752ad;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .descripcion {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .dato {
+            background: #f2f7ff;
+            padding: 18px;
+            border-radius: 13px;
+        }
+
+        .dato h3 {
+            color: #0752ad;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .dato p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .mapa {
+            width: 100%;
+            height: 380px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .boton-mapa {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #1685e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nota {
+            font-size: 12px;
+            color: #61738f;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .volver {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 10px;
+            padding: 12px 25px;
+            background: #0752ad;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .volver:hover {
+            background: #1685e8;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .galeria img {
+                height: 220px;
+            }
+
+            .mapa {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌳 Área Recreativa Artesanos</h1>
+    <p>Un espacio para la recreación y convivencia en Chimalhuacán</p>
+</header>
+
+<main class="contenedor">
+
+    <section class="seccion">
+        <h2>📍 Acerca del lugar</h2>
+
+        <p class="descripcion">
+            El Área Recreativa Artesanos es un espacio público de
+            Chimalhuacán destinado a la recreación y convivencia.
+            Cuenta con referencias de juegos infantiles, gimnasio
+            al aire libre y espacio cultural, ofreciendo distintas
+            opciones para sus visitantes.
+        </p>
+    </section>
+
+    <section class="seccion">
+        <h2>📸 Fotografías del lugar</h2>
+
+        <div class="galeria">
+
+            <img
+                src="{{ url_for('static', filename='imagenes/parque2-1.jpg') }}"
+                alt="Primera fotografía del Área Recreativa Artesanos"
+            >
+
+            <img
+                src="{{ url_for('static', filename='imagenes/parque2-2.jpg') }}"
+                alt="Segunda fotografía del Área Recreativa Artesanos"
+            >
+
+        </div>
+
+        <p class="nota">
+            Agrega fotografías reales del lugar en la carpeta
+            static/imagenes.
+        </p>
+    </section>
+
+    <section class="seccion">
+        <h2>🛝 Juegos e instalaciones</h2>
+
+        <div class="datos">
+
+            <div class="dato">
+                <h3>🎠 Juegos infantiles</h3>
+                <p>
+                    Área destinada a la recreación de niñas y niños,
+                    con juegos infantiles.
+                </p>
+            </div>
+
+            <div class="dato">
+                <h3>🏋️ Gimnasio al aire libre</h3>
+                <p>
+                    Espacio para realizar actividad física y ejercicios
+                    al aire libre.
+                </p>
+            </div>
+
+            <div class="dato">
+                <h3>🎭 Espacio cultural</h3>
+                <p>
+                    Área relacionada con actividades culturales
+                    y de convivencia comunitaria.
+                </p>
+            </div>
+
+            <div class="dato">
+                <h3>🤝 Convivencia</h3>
+                <p>
+                    Un lugar para compartir tiempo con familiares,
+                    amistades y otros visitantes.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="nota">
+            La disponibilidad y condiciones de las instalaciones
+            pueden cambiar. Se recomienda verificar en el lugar.
+        </p>
+    </section>
+
+    <section class="seccion">
+        <h2>🗺️ Ubicación</h2>
+
+        <p class="descripcion">
+            Referencia: calle Miguel Hidalgo, entre avenida
+            Organización Popular y avenida Cehuan,
+            Barrio Artesanos, Chimalhuacán, Estado de México.
+        </p>
+
+        <br>
+
+        <iframe
+            class="mapa"
+            src="https://www.google.com/maps?q=Area+Recreativa+Artesanos+Chimalhuacan+Estado+de+Mexico&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <a
+            class="boton-mapa"
+            href="https://www.google.com/maps/search/?api=1&query=Area+Recreativa+Artesanos+Chimalhuacan"
+            target="_blank"
+            rel="noopener">
+            Ver indicaciones en Google Maps
+        </a>
+    </section>
+
+</main>
+
+<a href="{{ url_for('menu') }}" class="volver">
+    ← Volver al menú principal
+</a>
+
+</body>
+</html>
