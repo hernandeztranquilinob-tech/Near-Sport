@@ -405,76 +405,60 @@
     </section>
 
     <!-- INSCRIPCIONES -->
-
     <section class="seccion" id="inscripciones">
-
         <h2>📋 Solicitudes de inscripción</h2>
-
         <div class="tabla-contenedor">
-
             <table>
                 <thead>
                     <tr>
-                        <th>Usuario</th>
+                        <th>Folio</th>
+                        <th>Deportista</th>
+                        <th>Edad</th>
+                        <th>Contacto</th>
                         <th>Actividad</th>
+                        <th>Horario</th>
                         <th>Fecha</th>
-                        <th>Estado</th>
-                        <th>Actualizar estado</th>
+                        <th>Certificado</th>
+                        <th>Estado y revisión</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for inscripcion in inscripciones %}
                     <tr>
+                        <td>#{{ inscripcion.id }}</td>
                         <td>{{ inscripcion.nombre }}</td>
-                        <td>{{ inscripcion.actividad }}</td>
+                        <td>{{ inscripcion.edad if inscripcion.edad else 'No registrado' }}<br>
+                            <small>{{ inscripcion.fecha_nacimiento or '' }}</small></td>
+                        <td>{{ inscripcion.telefono or '—' }}<br>
+                            <small>{{ inscripcion.correo_contacto or inscripcion.correo or '—' }}</small></td>
+                        <td>{{ inscripcion.actividad }}<br><small>{{ inscripcion.deportivo }}</small></td>
+                        <td>{{ inscripcion.horario }}</td>
                         <td>{{ inscripcion.fecha }}</td>
                         <td>
-                            <span class="estado">
-                                {{ inscripcion.estado }}
-                            </span>
+                            {% if inscripcion.certificado_archivo %}
+                                <a href="{{ url_for('descargar_certificado', id=inscripcion.id) }}">Ver / descargar</a>
+                            {% else %}
+                                No adjunto
+                            {% endif %}
                         </td>
                         <td>
-                            <form action="{{ url_for('actualizar_inscripcion', id=inscripcion.id) }}"
-                                  method="POST">
-
+                            <form action="{{ url_for('actualizar_inscripcion', id=inscripcion.id) }}" method="POST">
                                 <select name="estado" required>
-                                    <option value="Pendiente"
-                                        {% if inscripcion.estado == 'Pendiente' %}selected{% endif %}>
-                                        Pendiente
-                                    </option>
-
-                                    <option value="Aprobada"
-                                        {% if inscripcion.estado == 'Aprobada' %}selected{% endif %}>
-                                        Aprobada
-                                    </option>
-
-                                    <option value="Rechazada"
-                                        {% if inscripcion.estado == 'Rechazada' %}selected{% endif %}>
-                                        Rechazada
-                                    </option>
+                                    <option value="Pendiente" {% if inscripcion.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                                    <option value="Aprobada" {% if inscripcion.estado == 'Aprobada' %}selected{% endif %}>Aprobada</option>
+                                    <option value="Rechazada" {% if inscripcion.estado == 'Rechazada' %}selected{% endif %}>Rechazada</option>
                                 </select>
-
-                                <button type="submit" class="boton"
-                                        style="margin-top: 7px;">
-                                    Guardar
-                                </button>
-
+                                <textarea name="motivo_rechazo" rows="2" placeholder="Motivo si se rechaza">{{ inscripcion.motivo_rechazo or '' }}</textarea>
+                                <button type="submit" class="boton" style="margin-top: 7px;">Guardar</button>
                             </form>
                         </td>
                     </tr>
                     {% else %}
-                    <tr>
-                        <td colspan="5" class="vacio">
-                            Todavía no hay solicitudes de inscripción.
-                        </td>
-                    </tr>
+                    <tr><td colspan="9" class="vacio">Todavía no hay solicitudes de inscripción.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
-
         </div>
-
     </section>
 
 </main>

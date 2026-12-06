@@ -99,6 +99,9 @@
 
         button:hover {
             opacity: 0.9;
+        }.boton-solicitud:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
         }
 
         .volver {
@@ -158,7 +161,7 @@
             {% endif %}
         {% endwith %}
 
-        <form action="{{ url_for('inscribirse') }}" method="POST">
+        <form id="formulario" action="{{ url_for('inscribirse') }}" method="POST" enctype="multipart/form-data">
 
             <input type="hidden" name="deportivo" value="El Pípila">
 
@@ -168,6 +171,44 @@
                 id="nombre"
                 name="nombre"
                 placeholder="Escribe tu nombre"
+                required
+            >
+
+            <label for="edad">Edad:</label>
+            <input
+                type="number"
+                id="edad"
+                name="edad"
+                min="1"
+                max="110"
+                placeholder="Escribe tu edad"
+                required
+            >
+
+            <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+            <input
+                type="date"
+                id="fecha_nacimiento"
+                name="fecha_nacimiento"
+                required
+            >
+
+            <label for="telefono">Teléfono de contacto:</label>
+            <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="Escribe tu número de teléfono"
+                maxlength="15"
+                required
+            >
+
+            <label for="correo">Correo electrónico:</label>
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
                 required
             >
 
@@ -192,15 +233,25 @@
                 <option value="Vespertino">Vespertino</option>
             </select>
 
+            <label for="certificado_medico">Certificado médico (PDF, JPG o PNG):</label>
+            <input
+                type="file"
+                id="certificado_medico"
+                name="certificado_medico"
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                required
+            >
+            <p class="descripcion">
+                Adjunta un archivo legible. Para las pruebas utiliza documentos ficticios,
+                no certificados médicos reales.
+            </p>
+
             <button type="submit">Enviar inscripción</button>
 
         </form>
         <a class="volver" href="{{ url_for('estado_inscripcion') }}">
             Consultar estado de mi inscripción
-        </a>
-
-
-        <a class="volver" href="{{ url_for('menudedeportivo4') }}">
+        </a><a class="volver" href="{{ url_for('menudedeportivo4') }}">
             ← Volver al menú del deportivo
         </a>
 

@@ -3,11 +3,13 @@ from flask import (
     url_for, session, flash, abort, send_from_directory
 )
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 from pathlib import Path
 from functools import wraps
 from datetime import datetime
 import sqlite3
 import os
+import uuid
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = BASE_DIR / "templates"
@@ -21,6 +23,9 @@ app = Flask(
 )
 app.secret_key = os.environ.get("NEARSPORT_SECRET_KEY", "cambia-esta-clave-en-produccion")
 DATABASE = BASE_DIR / "avisos.db"
+UPLOAD_DIR = BASE_DIR / "uploads" / "certificados"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # Máximo 5 MB por solicitud
 
 DEPORTIVOS = {
     1: "Tepalcates",
@@ -101,9 +106,32 @@ def crear_tablas():
                 actividad TEXT NOT NULL,
                 horario TEXT NOT NULL,
                 fecha TEXT NOT NULL,
-                estado TEXT NOT NULL DEFAULT 'Pendiente'
+                estado TEXT NOT NULL DEFAULT 'Pendiente',
+                usuario_id INTEGER,
+                correo TEXT DEFAULT '',
+                edad INTEGER,
+                fecha_nacimiento TEXT DEFAULT '',
+                telefono TEXT DEFAULT '',
+                correo_contacto TEXT DEFAULT '',
+                certificado_archivo TEXT DEFAULT '',
+                motivo_rechazo TEXT DEFAULT ''
             )
         """)
+        # Actualiza instalaciones existentes sin borrar las inscripciones anteriores.
+        columnas = {fila[1] for fila in conexion.execute("PRAGMA table_info(inscripciones)").fetchall()}
+        nuevas_columnas = {
+            "usuario_id": "INTEGER",
+            "correo": "TEXT DEFAULT ''",
+            "edad": "INTEGER",
+            "fecha_nacimiento": "TEXT DEFAULT ''",
+            "telefono": "TEXT DEFAULT ''",
+            "correo_contacto": "TEXT DEFAULT ''",
+            "certificado_archivo": "TEXT DEFAULT ''",
+            "motivo_rechazo": "TEXT DEFAULT ''"
+        }
+        for columna, tipo in nuevas_columnas.items():
+            if columna not in columnas:
+                conexion.execute(f"ALTER TABLE inscripciones ADD COLUMN {columna} {tipo}")
 
 
 def fecha_actual():
@@ -217,6 +245,7 @@ def login():
             session.clear()
             session["usuario_id"] = usuario["id"]
             session["usuario"] = usuario["nombre"]
+            session["usuario_correo"] = usuario["correo"]
             session["deportivo"] = usuario["deportivo"] or ""
             return redirect(url_for("menu"))
         flash("Correo o contraseña incorrectos.")
@@ -258,29 +287,87 @@ def opiniones():
 
 @app.route("/inscribirse", methods=["POST"])
 def inscribirse():
+    # Cada solicitud queda vinculada a la cuenta que inició sesión.
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        flash("Inicia sesión con tu cuenta de jugador antes de enviar una inscripción.")
+        return redirect(url_for("login"))
+
     nombre = request.form.get("nombre", "").strip()
-    deportivo = request.form.get("deportivo", "").strip() or session.get("deportivo", "") or "General"
+    deportivo = request.form.get("deportivo", "").strip()
     actividad = request.form.get("actividad", "").strip()
     horario = request.form.get("horario", "").strip()
-    if not all((nombre, actividad, horario)):
+    telefono = request.form.get("telefono", "").strip()
+    correo_contacto = request.form.get("correo", "").strip().lower()
+    fecha_nacimiento = request.form.get("fecha_nacimiento", "").strip()
+    edad_texto = request.form.get("edad", "").strip()
+    archivo = request.files.get("certificado_medico")
+
+    if deportivo not in DEPORTIVOS.values():
+        flash("Selecciona un deportivo válido.")
+        return redirect(request.referrer or url_for("menu"))
+
+    if not all((nombre, actividad, horario, telefono, correo_contacto, fecha_nacimiento, edad_texto)):
         flash("Completa todos los datos de la inscripción.")
         return redirect(request.referrer or url_for("menu"))
+
+    try:
+        edad = int(edad_texto)
+        fecha_nacimiento_obj = datetime.strptime(fecha_nacimiento, "%Y-%m-%d").date()
+    except ValueError:
+        flash("Revisa la edad y la fecha de nacimiento.")
+        return redirect(request.referrer or url_for("menu"))
+
+    if edad < 1 or edad > 110 or fecha_nacimiento_obj > datetime.now().date():
+        flash("La edad o la fecha de nacimiento no son válidas.")
+        return redirect(request.referrer or url_for("menu"))
+
+    if not archivo or not archivo.filename:
+        flash("Adjunta tu certificado médico para enviar la solicitud.")
+        return redirect(request.referrer or url_for("menu"))
+
+    extension = Path(archivo.filename).suffix.lower()
+    if extension not in (".pdf", ".jpg", ".jpeg", ".png"):
+        flash("El certificado debe ser PDF, JPG o PNG.")
+        return redirect(request.referrer or url_for("menu"))
+
+    contenido_inicial = archivo.stream.read(8)
+    archivo.stream.seek(0)
+    es_pdf = extension == ".pdf" and contenido_inicial.startswith(b"%PDF")
+    es_jpg = extension in (".jpg", ".jpeg") and contenido_inicial.startswith(b"\xff\xd8\xff")
+    es_png = extension == ".png" and contenido_inicial.startswith(b"\x89PNG\r\n\x1a\n")
+    if not (es_pdf or es_jpg or es_png):
+        flash("El archivo no parece ser un PDF o imagen válido.")
+        return redirect(request.referrer or url_for("menu"))
+
     with conectar_db() as conexion:
+        usuario = conexion.execute(
+            "SELECT id, correo FROM usuarios WHERE id = ?", (usuario_id,)
+        ).fetchone()
+        if usuario is None:
+            session.clear()
+            flash("Tu sesión ya no es válida. Inicia sesión nuevamente.")
+            return redirect(url_for("login"))
+
+        nombre_seguro = secure_filename(archivo.filename)
+        nombre_guardado = f"{uuid.uuid4().hex}{extension}"
+        ruta_archivo = UPLOAD_DIR / nombre_guardado
+        archivo.save(ruta_archivo)
+
         cursor = conexion.execute(
             """INSERT INTO inscripciones
-               (deportivo, nombre, actividad, horario, fecha, estado)
-               VALUES (?, ?, ?, ?, ?, 'Pendiente')""",
-            (deportivo, nombre, actividad, horario, fecha_actual())
+               (deportivo, nombre, actividad, horario, fecha, estado,
+                usuario_id, correo, edad, fecha_nacimiento, telefono,
+                correo_contacto, certificado_archivo, motivo_rechazo)
+               VALUES (?, ?, ?, ?, ?, 'Pendiente', ?, ?, ?, ?, ?, ?, ?, '')""",
+            (deportivo, nombre, actividad, horario, fecha_actual(),
+             usuario["id"], usuario["correo"], edad, fecha_nacimiento,
+             telefono, correo_contacto, nombre_guardado)
         )
         inscripcion_id = cursor.lastrowid
-    return render_template(
-        "estado_inscripcion.html",
-        inscripcion={
-            "id": inscripcion_id, "deportivo": deportivo, "nombre": nombre,
-            "actividad": actividad, "horario": horario, "fecha": fecha_actual(),
-            "estado": "Pendiente"
-        }
-    )
+
+    flash(f"Tu solicitud se envió correctamente. Tu folio es {inscripcion_id}.")
+    return redirect(url_for("estado_inscripcion"))
 
 
 # Clave compartida que permite llegar al formulario de acceso administrativo.
@@ -344,6 +431,34 @@ def login_admin():
     return redirect(url_for("registro_admin"))
 
 
+@app.route("/certificado/<int:id>")
+def descargar_certificado(id):
+    if not session.get("usuario_id") and not session.get("admin"):
+        flash("Inicia sesión para consultar este documento.")
+        return redirect(url_for("login"))
+
+    with conectar_db() as conexion:
+        inscripcion = conexion.execute(
+            "SELECT * FROM inscripciones WHERE id = ?", (id,)
+        ).fetchone()
+
+    if inscripcion is None or not inscripcion["certificado_archivo"]:
+        abort(404)
+
+    es_propietario = session.get("usuario_id") == inscripcion["usuario_id"]
+    es_admin_autorizado = (
+        session.get("admin") and
+        (session.get("admin_deportivo") == "General" or
+         session.get("admin_deportivo") == inscripcion["deportivo"])
+    )
+    if not (es_propietario or es_admin_autorizado):
+        abort(403)
+
+    return send_from_directory(
+        str(UPLOAD_DIR), inscripcion["certificado_archivo"], as_attachment=True
+    )
+
+
 @app.route("/panel_admin")
 @requiere_admin
 def panel_admin():
@@ -384,10 +499,17 @@ def publicar_aviso():
 @requiere_admin
 def eliminar_aviso(id):
     with conectar_db() as conexion:
-        conexion.execute(
-            "DELETE FROM avisos WHERE id = ? AND deportivo = ?",
-            (id, session.get("admin_deportivo", "General"))
-        )
+        deportivo_admin = session.get("admin_deportivo", "General")
+        if deportivo_admin == "General":
+            conexion.execute(
+                "DELETE FROM avisos WHERE id = ?",
+                (id,)
+            )
+        else:
+            conexion.execute(
+                "DELETE FROM avisos WHERE id = ? AND deportivo = ?",
+                (id, deportivo_admin)
+            )
     flash("Aviso eliminado.")
     return redirect(url_for("panel_admin"))
 
@@ -396,15 +518,28 @@ def eliminar_aviso(id):
 @requiere_admin
 def actualizar_inscripcion(id):
     estado = request.form.get("estado", "")
+    motivo = request.form.get("motivo_rechazo", "").strip()
     if estado not in ("Pendiente", "Aprobada", "Rechazada"):
         abort(400)
+    if estado == "Rechazada" and not motivo:
+        flash("Escribe el motivo del rechazo para que el deportista pueda corregir su solicitud.")
+        return redirect(url_for("panel_admin") + "#inscripciones")
+
     with conectar_db() as conexion:
+        inscripcion = conexion.execute(
+            "SELECT deportivo FROM inscripciones WHERE id = ?", (id,)
+        ).fetchone()
+        if inscripcion is None:
+            abort(404)
+        deportivo_admin = session.get("admin_deportivo", "General")
+        if deportivo_admin != "General" and inscripcion["deportivo"] != deportivo_admin:
+            abort(403)
         conexion.execute(
-            "UPDATE inscripciones SET estado = ? WHERE id = ? AND deportivo = ?",
-            (estado, id, session.get("admin_deportivo", "General"))
+            "UPDATE inscripciones SET estado = ?, motivo_rechazo = ? WHERE id = ?",
+            (estado, motivo if estado == "Rechazada" else "", id)
         )
     flash("Estado de inscripción actualizado.")
-    return redirect(url_for("panel_admin"))
+    return redirect(url_for("panel_admin") + "#inscripciones")
 
 
 # Páginas de los cinco deportivos.
@@ -469,29 +604,36 @@ for categoria, cantidad in (("parque", 3), ("cancha", 3)):
 
 @app.route("/estado_inscripcion", methods=["GET"])
 def estado_inscripcion():
-    folio = request.args.get("folio", "").strip()
-    inscripcion = None
-    mensaje = None
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        flash("Inicia sesión para consultar tu historial de inscripciones.")
+        return redirect(url_for("login"))
 
-    if folio:
-        if not folio.isdigit():
-            mensaje = "Escribe un folio numérico válido."
-        else:
-            with conectar_db() as conexion:
-                inscripcion = conexion.execute(
-                    "SELECT * FROM inscripciones WHERE id = ?", (int(folio),)
-                ).fetchone()
-            if inscripcion is None:
-                mensaje = (
-                    "No encontramos una inscripción con ese folio. "
-                    "Verifica el número e inténtalo de nuevo."
-                )
+    with conectar_db() as conexion:
+        inscripciones = conexion.execute(
+            """SELECT * FROM inscripciones
+               WHERE usuario_id = ? ORDER BY id DESC""",
+            (usuario_id,)
+        ).fetchall()
+
+    rutas_formulario = {
+        "Tepalcates": "inscripciones1",
+        "Herreros": "inscripciones2",
+        "Tlatel Xochitenco": "inscripciones3",
+        "El Pípila": "inscripciones4",
+        "Las Flores": "inscripciones5",
+    }
+    historial = []
+    for fila in inscripciones:
+        item = dict(fila)
+        endpoint = rutas_formulario.get(item["deportivo"])
+        item["url_formulario"] = url_for(endpoint) if endpoint else url_for("menu")
+        historial.append(item)
 
     return render_template(
         "estado_inscripcion.html",
-        inscripcion=inscripcion,
-        mensaje_busqueda=mensaje,
-        folio=folio
+        inscripciones=historial,
+        usuario=session.get("usuario", "Deportista")
     )
 
 

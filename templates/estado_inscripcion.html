@@ -3,125 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estado de inscripción - NearSport</title>
+    <title>Mi historial de inscripciones | NearSport</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
         }
 
         body {
+            margin: 0;
+            padding: 24px;
             background: #f2f7ff;
             color: #203354;
             min-height: 100vh;
-            padding: 25px;
         }
 
         header {
-            background: linear-gradient(135deg, #0752ad, #1685e8);
-            color: white;
+            max-width: 950px;
+            margin: 0 auto 24px;
+            padding: 26px 18px;
             text-align: center;
-            padding: 30px 15px;
+            color: #fff;
             border-radius: 18px;
-            box-shadow: 0 5px 18px rgba(0,75,160,.15);
-            margin-bottom: 30px;
+            background: linear-gradient(135deg, #0752ad, #1685e8);
         }
 
         header h1 {
+            margin: 0 0 6px;
             font-size: 27px;
-            margin-bottom: 8px;
         }
 
         header p {
+            margin: 0;
             font-size: 14px;
         }
 
-        .contenedor {
-            max-width: 750px;
+        main {
+            max-width: 950px;
             margin: auto;
-            background: white;
-            padding: 30px;
+            background: #fff;
+            padding: 28px;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0,75,160,.08);
+            box-shadow: 0 5px 20px rgba(0, 75, 160, .08);
         }
 
         h2 {
+            margin: 0 0 6px;
             color: #0752ad;
-            text-align: center;
-            margin-bottom: 10px;
         }
 
-        .descripcion {
-            text-align: center;
+        .intro {
             color: #63738b;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin: 17px 0 7px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d5e4f5;
-            border-radius: 10px;
-            outline: none;
-            color: #203354;
-            background: #f8fbff;
+            margin: 0 0 22px;
             font-size: 14px;
         }
 
-        input:focus {
-            border-color: #1685e8;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 18px;
-            padding: 13px;
-            border: 0;
-            border-radius: 10px;
-            background: linear-gradient(135deg,#0752ad,#1685e8);
-            color: white;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .inscripcion {
-            background: #f8fbff;
-            border: 1px solid #d5e4f5;
-            border-radius: 12px;
+        .tarjeta {
             padding: 20px;
-            margin-top: 22px;
+            margin: 16px 0;
+            border: 1px solid #d5e4f5;
+            border-radius: 14px;
+            background: #fbfdff;
         }
 
-        .inscripcion h3 {
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .encabezado h3 {
+            margin: 0;
             color: #0752ad;
-            margin-bottom: 12px;
         }
 
-        .dato {
-            margin: 7px 0;
-            font-size: 14px;
+        .folio {
+            font-size: 13px;
+            color: #64748b;
         }
 
         .estado {
             display: inline-block;
-            margin-top: 12px;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .pendiente {
@@ -139,31 +113,69 @@
             color: #a52a2a;
         }
 
-        .mensaje {
-            background: #e8f3ff;
-            color: #0752ad;
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 8px 18px;
+            margin: 16px 0;
+        }
+
+        .dato {
+            font-size: 14px;
+            color: #40516b;
+        }
+
+        .motivo {
+            margin-top: 12px;
             padding: 12px;
             border-radius: 10px;
-            margin-top: 16px;
+            background: #fff0f0;
+            color: #8e2525;
+            font-size: 14px;
+        }
+
+        .aviso {
+            margin-top: 12px;
+            color: #52647c;
+            font-size: 13px;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 15px;
+            border-radius: 9px;
+            text-decoration: none;
+            background: #0752ad;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .vacio {
+            padding: 35px 15px;
             text-align: center;
+            color: #64748b;
+            background: #f8fbff;
+            border-radius: 12px;
         }
 
         .volver {
             display: block;
             text-align: center;
-            margin-top: 25px;
+            margin-top: 24px;
             color: #0752ad;
             text-decoration: none;
             font-weight: 600;
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 550px) {
             body {
                 padding: 12px;
             }
 
-            .contenedor {
-                padding: 20px;
+            main {
+                padding: 19px;
             }
 
             header h1 {
@@ -177,93 +189,133 @@
 
     <header>
         <h1>NearSport</h1>
-        <p>Consulta el estado de tus inscripciones deportivas</p>
+        <p>Historial personal de inscripciones</p>
     </header>
 
-    <main class="contenedor">
+    <main>
+        <h2>Mis inscripciones</h2>
 
-        <h2>Estado de mi inscripción</h2>
-
-        <p class="descripcion">
-            Escribe el folio que recibiste al enviar tu solicitud
-            para consultar su estado.
+        <p class="intro">
+            Hola, {{ usuario }}. Aquí puedes consultar las solicitudes realizadas con tu cuenta.
         </p>
 
-        <form action="{{ url_for('estado_inscripcion') }}" method="GET">
+        {% with mensajes = get_flashed_messages() %}
+            {% for mensaje in mensajes %}
+                <p class="aviso">{{ mensaje }}</p>
+            {% endfor %}
+        {% endwith %}
 
-            <label for="folio">Folio de inscripción:</label>
+        {% for inscripcion in inscripciones %}
 
-            <input
-                type="number"
-                id="folio"
-                name="folio"
-                min="1"
-                value="{{ folio }}"
-                placeholder="Ej. 12"
-                required
-            >
+            <section class="tarjeta">
 
-            <button type="submit">Consultar estado</button>
+                <div class="encabezado">
+                    <h3>
+                        {{ inscripcion.actividad }} · {{ inscripcion.deportivo }}
+                    </h3>
 
-        </form>
-
-        {% if mensaje_busqueda %}
-            <div class="mensaje">
-                {{ mensaje_busqueda }}
-            </div>
-        {% endif %}
-
-        {% if inscripcion %}
-
-            <section class="inscripcion">
-
-                <h3>{{ inscripcion.actividad }}</h3>
-
-                <p class="dato">
-                    <strong>Folio:</strong> {{ inscripcion.id }}
-                </p>
-
-                <p class="dato">
-                    <strong>Nombre:</strong> {{ inscripcion.nombre }}
-                </p>
-
-                <p class="dato">
-                    <strong>Deportivo:</strong> {{ inscripcion.deportivo }}
-                </p>
-
-                <p class="dato">
-                    <strong>Fecha de solicitud:</strong> {{ inscripcion.fecha }}
-                </p>
-
-                <p class="dato">
-                    <strong>Horario:</strong> {{ inscripcion.horario }}
-                </p>
+                    <span class="folio">
+                        Folio #{{ inscripcion.id }}
+                    </span>
+                </div>
 
                 {% set estado = inscripcion.estado|lower %}
 
                 {% if estado == 'aprobada' %}
-
-                    <span class="estado aprobada">
-                        Inscripción aprobada
-                    </span>
+                    <span class="estado aprobada">Aprobada</span>
 
                 {% elif estado == 'rechazada' %}
+                    <span class="estado rechazada">Rechazada</span>
 
-                    <span class="estado rechazada">
-                        Inscripción rechazada
-                    </span>
+                {% else %}
+                    <span class="estado pendiente">Pendiente de revisión</span>
+                {% endif %}
+
+                <div class="datos">
+
+                    <div class="dato">
+                        <strong>Nombre:</strong> {{ inscripcion.nombre }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Edad:</strong>
+                        {{ inscripcion.edad or 'No registrada' }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Fecha de nacimiento:</strong>
+                        {{ inscripcion.fecha_nacimiento or 'No registrada' }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Teléfono:</strong>
+                        {{ inscripcion.telefono or 'No registrado' }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Correo de contacto:</strong>
+                        {{ inscripcion.correo_contacto or inscripcion.correo }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Horario:</strong> {{ inscripcion.horario }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Fecha de solicitud:</strong> {{ inscripcion.fecha }}
+                    </div>
+
+                </div>
+
+                {% if inscripcion.certificado_archivo %}
+                    <a
+                        class="boton"
+                        href="{{ url_for('descargar_certificado', id=inscripcion.id) }}"
+                    >
+                        Consultar mi certificado
+                    </a>
+                {% endif %}
+
+                {% if estado == 'rechazada' %}
+
+                    <div class="motivo">
+                        <strong>Motivo del rechazo:</strong><br>
+                        {{ inscripcion.motivo_rechazo or 'El administrador no indicó un motivo. Puedes contactar al deportivo para recibir orientación.' }}
+                    </div>
+
+                    <p class="aviso">
+                        Puedes corregir la información o el documento y enviar una nueva solicitud.
+                        Esta solicitud anterior permanecerá en tu historial.
+                    </p>
+
+                    <a class="boton" href="{{ inscripcion.url_formulario }}">
+                        Volver a solicitar
+                    </a>
+
+                {% elif estado == 'pendiente' %}
+
+                    <p class="aviso">
+                        Tu solicitud está pendiente de revisión por parte del administrador del deportivo.
+                    </p>
 
                 {% else %}
 
-                    <span class="estado pendiente">
-                        Inscripción pendiente
-                    </span>
+                    <p class="aviso">
+                        Tu solicitud fue aprobada. Conserva este registro como comprobante.
+                    </p>
 
                 {% endif %}
 
             </section>
 
-        {% endif %}
+        {% else %}
+
+            <div class="vacio">
+                Todavía no tienes solicitudes de inscripción.
+                Cuando envíes una, aparecerá aquí tu historial.
+            </div>
+
+        {% endfor %}
 
         <a class="volver" href="{{ url_for('menu') }}">
             ← Volver al menú principal
