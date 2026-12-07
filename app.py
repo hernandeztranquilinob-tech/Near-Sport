@@ -16,10 +16,10 @@ TEMPLATE_DIR = BASE_DIR / "templates"
 IMAGE_DIR = TEMPLATE_DIR / "static"
 
 # Configuración de la aplicación Flask
-app = Flask(
-    __name__,
+app = Flask(__name__,
     template_folder=str(TEMPLATE_DIR),
-    static_folder=None
+    static_folder=str(IMAGE_DIR),
+    static_url_path="/static"
 )
 app.secret_key = os.environ.get("NEARSPORT_SECRET_KEY", "cambia-esta-clave-en-produccion")
 DATABASE = BASE_DIR / "avisos.db"
