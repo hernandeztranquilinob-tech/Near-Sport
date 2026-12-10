@@ -132,6 +132,45 @@
             margin-bottom: 15px;
         }
 
+        .lista-opiniones {
+            margin-top: 28px;
+        }
+
+        .opinion {
+            background: #f2f7ff;
+            border: 1px solid #e1edff;
+            padding: 18px;
+            border-radius: 14px;
+            margin-top: 14px;
+        }
+
+        .opinion h3 {
+            color: #0752ad;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .opinion .datos {
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .opinion .contenido {
+            color: #203354;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .sin-opiniones {
+            text-align: center;
+            color: #718096;
+            background: #f2f7ff;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -169,6 +208,8 @@
 
         <form action="{{ url_for('opiniones') }}" method="POST">
 
+            <input type="hidden" name="deportivo" value="General">
+
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre"
                    placeholder="Escribe tu nombre"
@@ -192,6 +233,27 @@
 
         </form>
 
+    </section>
+
+    <section class="formulario lista-opiniones">
+        <h2>💬 Opiniones recibidas</h2>
+        <p class="descripcion">
+            Comentarios compartidos por los visitantes desde el menú principal.
+        </p>
+
+        {% if opiniones %}
+            {% for opinion in opiniones %}
+                <article class="opinion">
+                    <h3>{{ opinion.nombre }}</h3>
+                    <p class="datos">{{ opinion.tipo }} · {{ opinion.fecha }}</p>
+                    <p class="contenido">{{ opinion.mensaje }}</p>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="sin-opiniones">
+                Todavía no hay opiniones. ¡Sé la primera persona en compartir la tuya!
+            </p>
+        {% endif %}
     </section>
 
     <a href="{{ url_for('menu') }}" class="volver">

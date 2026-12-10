@@ -16,12 +16,16 @@ TEMPLATE_DIR = BASE_DIR / "templates"
 IMAGE_DIR = TEMPLATE_DIR / "static"
 
 # Configuración de la aplicación Flask
-app = Flask(__name__,
+app = Flask(
+    __name__,
     template_folder=str(TEMPLATE_DIR),
     static_folder=str(IMAGE_DIR),
     static_url_path="/static"
 )
-app.secret_key = os.environ.get("NEARSPORT_SECRET_KEY", "cambia-esta-clave-en-produccion")
+app.secret_key = os.environ.get(
+    "NEARSPORT_SECRET_KEY",
+    "cambia-esta-clave-en-produccion"
+)
 DATABASE = BASE_DIR / "avisos.db"
 UPLOAD_DIR = BASE_DIR / "uploads" / "certificados"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -45,12 +49,12 @@ CUENTAS_ADMIN = [
     ("admin.flores@nearsport.mx", "NearSport-Flores-26!", "Las Flores"),
 ]
 
-# Alias para tres nombres usados en el HTML que no coinciden con los archivos
-# que realmente contiene el ZIP.
+# Alias para nombres usados en el HTML que no coinciden con los archivos reales.
 IMAGE_ALIASES = {
+    # Los nombres coinciden con los archivos reales del ZIP.
     "imagenes/taekwondo.jpg": "imagenes/taekwondo.jpg",
-    "imagenes/parque2-1.jpg": "imagenes/parque2-1.jpeg.jpg",
-    "imagenes/parque2-2.jpg": "imagenes/parque2-2.jpeg.jpg",
+    "imagenes/parque2-1.jpg": "imagenes/parque2-1.jpg",
+    "imagenes/parque2-2.jpg": "imagenes/parque2-2.jpg",
 }
 
 
@@ -117,8 +121,14 @@ def crear_tablas():
                 motivo_rechazo TEXT DEFAULT ''
             )
         """)
-        # Actualiza instalaciones existentes sin borrar las inscripciones anteriores.
-        columnas = {fila[1] for fila in conexion.execute("PRAGMA table_info(inscripciones)").fetchall()}
+
+        # Actualiza instalaciones existentes sin borrar inscripciones anteriores.
+        columnas = {
+            fila[1]
+            for fila in conexion.execute(
+                "PRAGMA table_info(inscripciones)"
+            ).fetchall()
+        }
         nuevas_columnas = {
             "usuario_id": "INTEGER",
             "correo": "TEXT DEFAULT ''",
@@ -131,7 +141,9 @@ def crear_tablas():
         }
         for columna, tipo in nuevas_columnas.items():
             if columna not in columnas:
-                conexion.execute(f"ALTER TABLE inscripciones ADD COLUMN {columna} {tipo}")
+                conexion.execute(
+                    f"ALTER TABLE inscripciones ADD COLUMN {columna} {tipo}"
+                )
 
 
 def fecha_actual():
@@ -160,14 +172,20 @@ def requiere_admin(funcion):
     return decorada
 
 
-@app.route("/static/<path:filename>")
-def static(filename):
-    # No se permite salir de la carpeta de imágenes/archivos estáticos.
+# Flask ya registra automáticamente /static/<path:filename>.
+# Se reemplaza únicamente su función para conservar los alias de imágenes,
+# sin registrar una segunda ruta que provoque AssertionError.
+def servir_archivo_estatico(filename):
     archivo = IMAGE_ALIASES.get(filename, filename)
     ruta = (IMAGE_DIR / archivo).resolve()
+
     if IMAGE_DIR.resolve() not in ruta.parents or not ruta.is_file():
         abort(404)
+
     return send_from_directory(str(IMAGE_DIR), archivo)
+
+
+app.view_functions["static"] = servir_archivo_estatico
 
 
 @app.route("/")
@@ -268,26 +286,41 @@ def cerrar_sesion():
 def opiniones():
     if request.method == "POST":
         nombre = request.form.get("nombre", "").strip()
-        tipo = request.form.get("tipo", "Comentario").strip()
+        tipo = request.form.get("tipo", "Opinion").strip()
         mensaje = request.form.get("mensaje", "").strip()
-        deportivo = request.form.get("deportivo", "").strip() or session.get("deportivo", "") or "General"
+
+        # Las opiniones de esta página pertenecen al menú principal.
+        deportivo = "General"
+
         if not nombre or not mensaje:
             flash("Escribe tu nombre y tu comentario.")
-            return redirect(request.referrer or url_for("menu"))
+            return redirect(url_for("opiniones"))
+
         with conectar_db() as conexion:
             conexion.execute(
-                """INSERT INTO opiniones (deportivo, nombre, tipo, mensaje, fecha)
+                """INSERT INTO opiniones
+                   (deportivo, nombre, tipo, mensaje, fecha)
                    VALUES (?, ?, ?, ?, ?)""",
                 (deportivo, nombre, tipo, mensaje, fecha_actual())
             )
-        flash("¡Gracias! Tu comentario fue enviado.")
-        return redirect(request.referrer or url_for("menu"))
-    return render_template("opiniones.html")
 
+        flash("¡Gracias! Tu comentario fue enviado.")
+        return redirect(url_for("opiniones"))
+
+    with conectar_db() as conexion:
+        opiniones_publicadas = conexion.execute(
+            """SELECT * FROM opiniones
+               WHERE deportivo = 'General'
+               ORDER BY id DESC"""
+        ).fetchall()
+
+    return render_template(
+        "opiniones.html",
+        opiniones=opiniones_publicadas
+    )
 
 @app.route("/inscribirse", methods=["POST"])
 def inscribirse():
-    # Cada solicitud queda vinculada a la cuenta que inició sesión.
     usuario_id = session.get("usuario_id")
     if not usuario_id:
         flash("Inicia sesión con tu cuenta de jugador antes de enviar una inscripción.")
@@ -313,7 +346,9 @@ def inscribirse():
 
     try:
         edad = int(edad_texto)
-        fecha_nacimiento_obj = datetime.strptime(fecha_nacimiento, "%Y-%m-%d").date()
+        fecha_nacimiento_obj = datetime.strptime(
+            fecha_nacimiento, "%Y-%m-%d"
+        ).date()
     except ValueError:
         flash("Revisa la edad y la fecha de nacimiento.")
         return redirect(request.referrer or url_for("menu"))
@@ -349,7 +384,6 @@ def inscribirse():
             flash("Tu sesión ya no es válida. Inicia sesión nuevamente.")
             return redirect(url_for("login"))
 
-        nombre_seguro = secure_filename(archivo.filename)
         nombre_guardado = f"{uuid.uuid4().hex}{extension}"
         ruta_archivo = UPLOAD_DIR / nombre_guardado
         archivo.save(ruta_archivo)
@@ -370,8 +404,7 @@ def inscribirse():
     return redirect(url_for("estado_inscripcion"))
 
 
-# Clave compartida que permite llegar al formulario de acceso administrativo.
-# Puedes cambiarla mediante la variable de entorno NEARSPORT_ADMIN_GATE_KEY.
+# Clave compartida para llegar al formulario de acceso administrativo.
 CLAVE_ACCESO_ADMIN = os.environ.get(
     "NEARSPORT_ADMIN_GATE_KEY",
     "NearSport-Admin-2026!"
@@ -385,8 +418,6 @@ def acceso_admin():
         flash("La clave de acceso administrativo es incorrecta.")
         return redirect(url_for("inicio"))
 
-    # La clave compartida solo permite abrir el formulario personal.
-    # No inicia sesión ni concede acceso al panel.
     session.clear()
     session["admin_gate"] = True
     return redirect(url_for("registro_admin"))
@@ -394,7 +425,6 @@ def acceso_admin():
 
 @app.route("/registro_admin", methods=["GET", "POST"])
 def registro_admin():
-    # Evita que se pueda saltar la clave compartida escribiendo la URL.
     if not session.get("admin_gate") and not session.get("admin"):
         flash("Primero introduce la clave de acceso para administradores.")
         return redirect(url_for("inicio"))
@@ -424,8 +454,6 @@ def registro_admin():
     return render_template("registro_admin.html")
 
 
-# Se conserva esta ruta por compatibilidad con cualquier enlace antiguo.
-# La autenticación administrativa ahora se realiza en /registro_admin.
 @app.route("/login_admin", methods=["GET", "POST"])
 def login_admin():
     return redirect(url_for("registro_admin"))
@@ -465,13 +493,29 @@ def panel_admin():
     deportivo = session.get("admin_deportivo", "General")
     with conectar_db() as conexion:
         if deportivo == "General":
-            avisos = conexion.execute("SELECT * FROM avisos ORDER BY id DESC").fetchall()
-            opiniones = conexion.execute("SELECT * FROM opiniones ORDER BY id DESC").fetchall()
-            inscripciones = conexion.execute("SELECT * FROM inscripciones ORDER BY id DESC").fetchall()
+            avisos = conexion.execute(
+                "SELECT * FROM avisos ORDER BY id DESC"
+            ).fetchall()
+            opiniones = conexion.execute(
+                "SELECT * FROM opiniones ORDER BY id DESC"
+            ).fetchall()
+            inscripciones = conexion.execute(
+                "SELECT * FROM inscripciones ORDER BY id DESC"
+            ).fetchall()
         else:
-            avisos = conexion.execute("SELECT * FROM avisos WHERE deportivo=? ORDER BY id DESC", (deportivo,)).fetchall()
-            opiniones = conexion.execute("SELECT * FROM opiniones WHERE deportivo=? ORDER BY id DESC", (deportivo,)).fetchall()
-            inscripciones = conexion.execute("SELECT * FROM inscripciones WHERE deportivo=? ORDER BY id DESC", (deportivo,)).fetchall()
+            avisos = conexion.execute(
+                "SELECT * FROM avisos WHERE deportivo=? ORDER BY id DESC",
+                (deportivo,)
+            ).fetchall()
+            opiniones = conexion.execute(
+                "SELECT * FROM opiniones WHERE deportivo=? ORDER BY id DESC",
+                (deportivo,)
+            ).fetchall()
+            inscripciones = conexion.execute(
+                "SELECT * FROM inscripciones WHERE deportivo=? ORDER BY id DESC",
+                (deportivo,)
+            ).fetchall()
+
     return render_template(
         "panel_admin.html", deportivo=deportivo, avisos=avisos,
         opiniones=opiniones, inscripciones=inscripciones
@@ -501,10 +545,7 @@ def eliminar_aviso(id):
     with conectar_db() as conexion:
         deportivo_admin = session.get("admin_deportivo", "General")
         if deportivo_admin == "General":
-            conexion.execute(
-                "DELETE FROM avisos WHERE id = ?",
-                (id,)
-            )
+            conexion.execute("DELETE FROM avisos WHERE id = ?", (id,))
         else:
             conexion.execute(
                 "DELETE FROM avisos WHERE id = ? AND deportivo = ?",
@@ -575,6 +616,7 @@ for numero in range(1, 6):
         view_func=lambda n=numero: render_template(f"opiniones{n}.html")
     )
 
+
 AVISOS_PAGINAS = {
     "avisosT": "avisosT.html",
     "avisosh": "avisosh.html",
@@ -583,13 +625,21 @@ AVISOS_PAGINAS = {
     "avisosf": "avisosf.html",
 }
 for endpoint, archivo in AVISOS_PAGINAS.items():
-    numero = {"avisosT": 1, "avisosh": 2, "avisosx": 3, "avisose": 4, "avisosf": 5}[endpoint]
+    numero = {
+        "avisosT": 1,
+        "avisosh": 2,
+        "avisosx": 3,
+        "avisose": 4,
+        "avisosf": 5
+    }[endpoint]
     app.add_url_rule(
-        f"/{endpoint}", endpoint=endpoint,
+        f"/{endpoint}",
+        endpoint=endpoint,
         view_func=lambda f=archivo, n=numero: render_template(
             f, avisos=obtener_avisos(DEPORTIVOS[n])
         )
     )
+
 
 # Secciones adicionales de parques y canchas.
 for categoria, cantidad in (("parque", 3), ("cancha", 3)):
@@ -597,7 +647,8 @@ for categoria, cantidad in (("parque", 3), ("cancha", 3)):
         endpoint = f"{categoria}{numero}"
         archivo = f"{endpoint}.html"
         app.add_url_rule(
-            f"/{endpoint}", endpoint=endpoint,
+            f"/{endpoint}",
+            endpoint=endpoint,
             view_func=lambda f=archivo: render_template(f)
         )
 
@@ -627,7 +678,9 @@ def estado_inscripcion():
     for fila in inscripciones:
         item = dict(fila)
         endpoint = rutas_formulario.get(item["deportivo"])
-        item["url_formulario"] = url_for(endpoint) if endpoint else url_for("menu")
+        item["url_formulario"] = (
+            url_for(endpoint) if endpoint else url_for("menu")
+        )
         historial.append(item)
 
     return render_template(
@@ -651,7 +704,6 @@ def crear_cuentas_administrativas():
                    (correo, contrasena, deportivo) VALUES (?, ?, ?)""",
                 (correo, generate_password_hash(contrasena), deportivo)
             )
-            # Garantiza que cada cuenta inicial quede asignada a su deportivo.
             conexion.execute(
                 "UPDATE administradores SET deportivo = ? WHERE correo = ?",
                 (deportivo, correo)
